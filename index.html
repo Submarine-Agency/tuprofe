@@ -1,0 +1,1609 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TuProfe — Estrategia de Comunicación 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --dark: #1C1C1E;
+    --darker: #111113;
+    --purple: #7B6CF6;
+    --purple-light: #9D91FA;
+    --green: #2ECC7A;
+    --white: #F5F5F5;
+    --gray: rgba(245,245,245,0.6);
+    --gray-dim: rgba(245,245,245,0.25);
+    --border: rgba(245,245,245,0.1);
+    --card: rgba(255,255,255,0.04);
+    --card-hover: rgba(255,255,255,0.07);
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Inter', sans-serif; background: var(--darker); color: var(--white); }
+
+  .hero { background: var(--dark); min-height: 100vh; display: flex; flex-direction: column; justify-content: flex-end; padding: 64px; position: relative; overflow: hidden; }
+  .hero::before { content: ''; position: absolute; width: 600px; height: 600px; background: radial-gradient(circle, rgba(123,108,246,0.15) 0%, transparent 70%); top: -100px; right: -100px; pointer-events: none; }
+  .hero::after { content: ''; position: absolute; width: 400px; height: 400px; background: radial-gradient(circle, rgba(46,204,122,0.1) 0%, transparent 70%); bottom: 0; left: 200px; pointer-events: none; }
+  .hero-logo { position: absolute; top: 48px; right: 64px; }
+  .logo-wrap { display: flex; align-items: stretch; position: relative; }
+  .logo-tu { background: var(--green); color: var(--dark); font-weight: 900; font-size: 18px; padding: 8px 12px; border-radius: 8px 0 0 8px; letter-spacing: -0.02em; }
+  .logo-profe { background: #3D3A7C; color: white; font-weight: 900; font-size: 18px; padding: 8px 12px; border-radius: 0 8px 8px 0; letter-spacing: -0.02em; }
+  .logo-sub { display: block; text-align: center; font-size: 9px; color: rgba(245,245,245,0.6); margin-top: 4px; font-style: italic; letter-spacing: 0.04em; }
+  .hero-tag { display: inline-flex; align-items: center; gap: 8px; font-size: 11px; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: var(--green); margin-bottom: 24px; position: relative; }
+  .hero-tag::before { content: '↗'; font-size: 14px; }
+  .hero h1 { font-size: clamp(36px, 7vw, 88px); font-weight: 900; line-height: 0.92; letter-spacing: -0.03em; text-transform: uppercase; color: var(--white); max-width: 900px; position: relative; }
+  .hero h1 em { color: var(--purple); font-style: normal; }
+  .hero-sub { margin-top: 32px; color: var(--gray); font-size: 15px; line-height: 1.65; max-width: 560px; position: relative; }
+  .hero-meta { margin-top: 56px; display: flex; gap: 40px; flex-wrap: wrap; position: relative; }
+  .hero-stat strong { display: block; font-size: 28px; font-weight: 900; color: var(--green); letter-spacing: -0.02em; }
+  .hero-stat span { font-size: 11px; color: var(--gray-dim); letter-spacing: .1em; text-transform: uppercase; }
+
+  .nav { position: sticky; top: 0; z-index: 100; background: rgba(17,17,19,0.94); backdrop-filter: blur(16px); border-bottom: 1px solid var(--border); display: flex; overflow-x: auto; padding: 0 64px; gap: 0; }
+  .nav a { display: inline-flex; align-items: center; gap: 5px; padding: 16px 13px; font-size: 10.5px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; text-decoration: none; color: var(--gray-dim); border-bottom: 2px solid transparent; white-space: nowrap; transition: color .2s, border-color .2s; }
+  .nav a:hover { color: var(--white); border-color: var(--purple); }
+
+  .container { max-width: 1180px; margin: 0 auto; padding: 0 64px; }
+  section { padding: 72px 0 0; }
+  .section-header { margin-bottom: 28px; padding-bottom: 18px; border-bottom: 1px solid var(--border); }
+  .section-badge { display: inline-flex; align-items: center; gap: 6px; font-size: 10px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: var(--green); margin-bottom: 10px; }
+  .section-badge::before { content: '↗'; }
+  .section-title { font-size: clamp(20px, 3.2vw, 34px); font-weight: 900; letter-spacing: -0.02em; text-transform: uppercase; color: var(--white); line-height: 1.0; }
+  .section-title em { color: var(--purple); font-style: normal; }
+
+  .block-divider { padding: 14px 64px; background: var(--dark); display: flex; align-items: center; gap: 14px; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); margin-top: 72px; }
+  .block-divider span { font-size: 10px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: var(--gray-dim); }
+  .block-divider strong { font-size: 12px; font-weight: 700; letter-spacing: .08em; color: var(--green); text-transform: uppercase; }
+
+  .g2 { display: grid; grid-template-columns: repeat(2,1fr); gap: 12px; }
+  .g3 { display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; }
+  .g4 { display: grid; grid-template-columns: repeat(4,1fr); gap: 12px; }
+  .gauto { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
+
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 22px; position: relative; overflow: hidden; transition: background .2s; }
+  .card:hover { background: var(--card-hover); }
+  .card-top { height: 2px; border-radius: 16px 16px 0 0; position: absolute; top:0; left:0; right:0; }
+  .card h3 { font-size: 12.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--white); margin-bottom: 10px; line-height: 1.3; }
+  .card p { font-size: 12.5px; line-height: 1.65; color: var(--gray); }
+  .card ul { list-style: none; margin-top: 10px; display: flex; flex-direction: column; gap: 5px; }
+  .card ul li { font-size: 12px; color: var(--gray); padding-left: 14px; position: relative; line-height: 1.5; }
+  .card ul li::before { content: '—'; position: absolute; left: 0; color: var(--purple); font-size: 10px; }
+  .card-g { border-color: rgba(46,204,122,0.25); }
+  .card-p { border-color: rgba(123,108,246,0.25); }
+
+  .source-link { display: inline-flex; align-items: center; gap: 4px; font-size: 9.5px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--green); text-decoration: none; padding: 2px 8px; border: 1px solid rgba(46,204,122,0.3); border-radius: 100px; margin-top: 7px; transition: background .15s, border-color .15s; }
+  .source-link:hover { background: rgba(46,204,122,0.12); border-color: var(--green); }
+  .source-link::after { content: '↗'; font-size: 8px; }
+
+  .trend-card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 20px; transition: background .2s; }
+  .trend-card:hover { background: var(--card-hover); }
+  .trend-num { font-size: 10px; font-weight: 700; color: var(--gray-dim); margin-bottom: 7px; letter-spacing: .1em; }
+  .trend-card h3 { font-size: 14px; font-weight: 800; text-transform: uppercase; letter-spacing: .04em; color: var(--purple); margin-bottom: 9px; }
+  .trend-card p { font-size: 12px; line-height: 1.65; color: var(--gray); }
+
+  .tool-card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 16px; display: flex; gap: 12px; align-items: flex-start; transition: background .2s; }
+  .tool-card:hover { background: var(--card-hover); }
+  .tool-num { font-family: 'Inter', monospace; font-size: 10px; font-weight: 700; color: var(--purple); min-width: 70px; letter-spacing: .06em; text-transform: uppercase; padding-top: 2px; }
+  .tool-card h4 { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; margin-bottom: 4px; color: var(--white); }
+  .tool-card p { font-size: 11px; line-height: 1.6; color: var(--gray); }
+
+  .comp-card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; overflow: hidden; }
+  .comp-head { padding: 15px 18px; border-bottom: 1px solid var(--border); display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .comp-name { font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: var(--white); }
+  .comp-tag { font-size: 8.5px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; padding: 2px 8px; border-radius: 100px; }
+  .comp-body { padding: 14px 18px; display: flex; flex-direction: column; gap: 8px; }
+  .comp-row { display: flex; gap: 10px; }
+  .comp-ico { font-size: 13px; flex-shrink: 0; margin-top: 1px; }
+  .comp-row p { font-size: 11.5px; line-height: 1.6; color: var(--gray); }
+  .comp-prices { display: flex; flex-wrap: wrap; gap: 5px; padding: 10px 18px; border-top: 1px solid var(--border); }
+  .price-pill { font-size: 9.5px; font-weight: 600; padding: 2px 9px; border-radius: 100px; background: rgba(123,108,246,0.1); border: 1px solid rgba(123,108,246,0.22); color: var(--purple-light); }
+
+  .seg-card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; overflow: hidden; }
+  .seg-head { padding: 18px 20px; border-bottom: 1px solid var(--border); }
+  .seg-badge { display: inline-flex; align-items: center; font-size: 9px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; padding: 2px 9px; border-radius: 100px; margin-bottom: 7px; }
+  .seg-name { font-size: 13px; font-weight: 800; text-transform: uppercase; letter-spacing: .02em; margin-bottom: 3px; }
+  .seg-meta { font-size: 11px; color: var(--gray-dim); }
+  .seg-body { padding: 14px 20px; }
+  .seg-body p { font-size: 12px; line-height: 1.65; color: var(--gray); margin-bottom: 8px; }
+  .seg-win-title { font-size: 9px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--green); margin: 11px 0 6px; }
+  .seg-win ul { list-style: none; display: flex; flex-direction: column; gap: 4px; }
+  .seg-win ul li { font-size: 11px; color: var(--gray); padding-left: 13px; position: relative; line-height: 1.5; }
+  .seg-win ul li::before { content: '→'; position: absolute; left: 0; color: var(--green); font-size: 9px; }
+
+  .swot-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .swot-card { border-radius: 14px; padding: 20px; }
+  .swot-s { background: rgba(46,204,122,0.07); border: 1px solid rgba(46,204,122,0.18); }
+  .swot-w { background: rgba(255,80,80,0.05); border: 1px solid rgba(255,80,80,0.13); }
+  .swot-o { background: rgba(123,108,246,0.07); border: 1px solid rgba(123,108,246,0.18); }
+  .swot-t { background: rgba(255,180,0,0.05); border: 1px solid rgba(255,180,0,0.13); }
+  .swot-title { font-size: 11px; font-weight: 800; letter-spacing: .2em; text-transform: uppercase; margin-bottom: 13px; display: flex; align-items: center; gap: 8px; }
+  .swot-score { font-size: 20px; font-weight: 900; margin-left: auto; }
+  .swot-card ul { list-style: none; display: flex; flex-direction: column; gap: 4px; }
+  .swot-card ul li { font-size: 11.5px; line-height: 1.5; color: var(--gray); padding-left: 14px; position: relative; }
+  .swot-card ul li::before { position: absolute; left: 0; font-size: 9px; }
+  .swot-s li::before { content: '+'; color: #2ECC7A; }
+  .swot-w li::before { content: '−'; color: #FF5050; }
+  .swot-o li::before { content: '↗'; color: var(--purple); }
+  .swot-t li::before { content: '!'; color: #FFB400; }
+
+  .kpi-pill { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 14px 17px; display: flex; flex-direction: column; gap: 3px; }
+  .kpi-pill strong { font-size: 22px; font-weight: 900; color: var(--purple); letter-spacing: -0.02em; }
+  .kpi-pill span { font-size: 11px; color: var(--gray); }
+
+  .insight { background: rgba(123,108,246,0.07); border: 1px solid rgba(123,108,246,0.2); border-radius: 12px; padding: 16px 20px; margin-top: 12px; }
+  .insight-lbl { font-size: 9px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: var(--purple-light); margin-bottom: 7px; }
+  .insight p { font-size: 12px; line-height: 1.6; color: var(--gray); }
+
+  .barrier-card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 18px; }
+  .barrier-row { display: flex; gap: 12px; margin-bottom: 8px; padding-bottom: 8px; border-bottom: 1px solid var(--border); }
+  .barrier-row:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+  .barrier-num { font-size: 10px; font-weight: 700; color: var(--gray-dim); min-width: 20px; padding-top: 1px; }
+  .barrier-row p { font-size: 12px; line-height: 1.5; color: var(--gray); }
+  .barrier-row strong { display: block; font-size: 12px; font-weight: 600; color: var(--white); margin-bottom: 2px; }
+
+  .diff-row { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 14px 18px; display: flex; gap: 14px; align-items: center; }
+  .diff-key { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--white); min-width: 170px; }
+  .diff-val { font-size: 12px; color: var(--gray); line-height: 1.5; }
+  .diff-level { display: flex; gap: 4px; margin-left: auto; flex-shrink: 0; }
+  .diff-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--border); }
+  .diff-dot.active { background: var(--purple); }
+  .diff-dot.high { background: var(--green); }
+
+  .big-section { background: var(--dark); border: 1px solid var(--border); border-radius: 20px; padding: 48px; position: relative; overflow: hidden; }
+  .big-section::before { content: ''; position: absolute; width: 300px; height: 300px; background: radial-gradient(circle, rgba(123,108,246,0.12) 0%, transparent 70%); top: -60px; right: -60px; }
+  .big-section h2 { font-size: clamp(17px,2.3vw,27px); font-weight: 900; letter-spacing: -0.02em; text-transform: uppercase; color: var(--white); position: relative; }
+  .big-section h2 em { color: var(--purple); font-style: normal; }
+
+  .footer { margin-top: 80px; padding: 28px 64px; border-top: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
+  .footer strong { font-size: 11px; color: var(--gray-dim); font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+  .footer span { font-size: 11px; color: rgba(245,245,245,0.18); }
+
+  @media (max-width: 768px) {
+    .hero, .container, .nav, .footer, .block-divider { padding-left: 20px; padding-right: 20px; }
+    .g2, .g3, .g4, .swot-grid { grid-template-columns: 1fr; }
+    .hero::after { display: none; }
+    .diff-row { flex-direction: column; gap: 8px; }
+    .diff-key { min-width: unset; }
+    .diff-level { margin-left: 0; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-logo">
+    <div class="logo-wrap">
+      <div class="logo-tu">TU</div>
+      <div class="logo-profe">PROFE</div>
+    </div>
+    <span class="logo-sub">de español</span>
+  </div>
+  <div class="hero-tag">Estrategia de Comunicación · 2026</div>
+  <h1>Аналіз та стратегія<br><em>іспанської</em><br>онлайн-школи</h1>
+  <p class="hero-sub">Глибинне дослідження ринку EdTech, конкурентів, 6 сегментів аудиторії та визначення точок диференціації TuProfe de español.</p>
+  <div class="hero-meta">
+    <div class="hero-stat"><strong>215</strong><span>Слайдів стратегії</span></div>
+    <div class="hero-stat"><strong>8</strong><span>Конкурентів</span></div>
+    <div class="hero-stat"><strong>5</strong><span>Сегментів ЦА</span></div>
+    <div class="hero-stat"><strong>100+</strong><span>Респондентів</span></div>
+    <div class="hero-stat"><strong>108</strong><span>Клікабельних джерел</span></div>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav class="nav">
+  <a href="#trends">📡 Тренди</a>
+  <a href="#tools">🛠 AI-інструменти</a>
+  <a href="#spain">🇺🇦 Іспанська в Україні</a>
+  <a href="#competitors">🏫 Конкуренти</a>
+  <a href="#audience">👤 Аудиторія</a>
+  <a href="#segments">🎯 Сегменти ЦА</a>
+  <a href="#cjm">🗺 CJM та бар'єри</a>
+  <a href="#swot">📊 SWOT</a>
+  <a href="#differentiation">⚡ Диференціація</a>
+</nav>
+
+<!-- BLOCK 1 -->
+<div class="block-divider"><span style="font-size:10px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:rgba(123,108,246,0.8);">Блок /1</span><strong>Аналіз середовища</strong></div>
+
+<div class="container">
+
+  <!-- TRENDS -->
+  <section id="trends">
+    <div class="section-header">
+      <div class="section-badge">EdTech World 2026</div>
+      <div class="section-title">Мегатренди <em>освіти</em></div>
+    </div>
+    <div class="g3">
+
+      <div class="trend-card">
+        <div class="trend-num">ТРЕНД /1 · GenAI</div>
+        <h3>Штучний інтелект</h3>
+        <p>AI стає базовим шаром освіти: вбудовується в LMS, класруми, контент. Фокус — педагогічно спроєктовані AI-досвіди: персоналізація, оцінювання, аналітика прогресу студентів.</p>
+        <div style="display:flex;flex-wrap:wrap;gap:5px;margin-top:10px;">
+          <a href="https://blog.google/products-and-platforms/products/education/classroom-ai-features/" target="_blank" class="source-link">Google Classroom AI</a>
+          <a href="https://cloud.google.com/solutions/learnlm" target="_blank" class="source-link">LearnLM</a>
+          <a href="https://www.microsoft.com/en-us/education/blog/2025/10/designing-microsoft-365-copilot-to-empower-educators-students-and-staff/" target="_blank" class="source-link">Microsoft Copilot</a>
+          <a href="https://www.pearson.com/en-us/higher-education/products-services/aistudytool.html" target="_blank" class="source-link">Pearson AI</a>
+          <a href="https://www.unesco.org/en/articles/guidance-generative-ai-education-and-research" target="_blank" class="source-link">UNESCO</a>
+          <a href="https://blog.khanacademy.org/how-we-built-ai-tutoring-tools/" target="_blank" class="source-link">Khan Academy</a>
+        </div>
+      </div>
+
+      <div class="trend-card">
+        <div class="trend-num">ТРЕНД /2 · Gamificación</div>
+        <h3>Гейміфікація</h3>
+        <p>Ринок гейміфікованої освіти досягне $4.1 млрд до 2027 р. (+29% щороку). VR/AR дають занурення в реалістичне мовне середовище — прогулянки Барселоною, іспанські кафе.</p>
+        <a href="https://bernardmarr.com/7-critical-education-trends-that-will-define-learning-in-2025/" target="_blank" class="source-link">Bernard Marr 2025</a>
+      </div>
+
+      <div class="trend-card">
+        <div class="trend-num">ТРЕНД /3 · Automatización</div>
+        <h3>Автоматизація</h3>
+        <p>Автономія учня: відповідальність за власне навчання. Трансформація контенту: методички → онлайн-курси. AI знімає рутину, викладач забезпечує глибину.</p>
+      </div>
+
+      <div class="trend-card">
+        <div class="trend-num">ТРЕНД /4 · Tarea</div>
+        <h3>Нові формати домашки</h3>
+        <p>З GenAI старі формати знецінюються. Перемагають школи, що вимірюють прогрес говорінням, діалогами, реальними сценаріями. Мультимодальність: аудіо/відео/скрінкаст.</p>
+        <div style="display:flex;flex-wrap:wrap;gap:5px;margin-top:10px;">
+          <a href="https://www.qaa.ac.uk/docs/qaa/members/reconsidering-assessment-for-the-chat-gpt-era.pdf" target="_blank" class="source-link">QAA Assessment</a>
+          <a href="https://nationalcentreforai.jiscinvolve.org/wp/2024/08/14/embracing-generative-ai-in-assessments-a-guided-approach/" target="_blank" class="source-link">JISC AI</a>
+        </div>
+      </div>
+
+      <div class="trend-card">
+        <div class="trend-num">ТРЕНД /5 · Microaprendizaje</div>
+        <h3>Мікронавчання</h3>
+        <p>5–15 хвилин = мікронавчання, до 5 хв = нанонавчання. Ідеальний формат для завантажених людей. 3 з 5 купують у школах, за якими слідкують у соцмережах (Thinkific).</p>
+        <a href="https://www.keg.com/news/the-first-8-seconds-capturing-the-attention-of-gen-z-students" target="_blank" class="source-link">Gen Z Attention</a>
+      </div>
+
+      <div class="trend-card">
+        <div class="trend-num">ТРЕНД /6 · Comunidades</div>
+        <h3>Спільноти</h3>
+        <p>Освітні проєкти → живі екосистеми. Спільнота закриває: регулярність (людина повертається, бо її чекають), нормалізацію помилок та соціальну відповідальність.</p>
+      </div>
+
+      <div class="trend-card">
+        <div class="trend-num">ТРЕНД /7 · Valor</div>
+        <h3>Ціна / Якість</h3>
+        <p>У 2026 співвідношення ціна/якість — ключовий фільтр. 4 з 10 споживачів демонструють економічно свідому поведінку. Бренди, що доводять цінність — виграють.</p>
+        <div style="display:flex;flex-wrap:wrap;gap:5px;margin-top:10px;">
+          <a href="https://www.qualtrics.com/articles/customer-experience/global-consumer-experience-trends/" target="_blank" class="source-link">Qualtrics 2026</a>
+          <a href="https://www.capgemini.com/wp-content/uploads/2026/01/Final-Web-Version-Report-Consumer-Trends-2026.pdf" target="_blank" class="source-link">Capgemini</a>
+          <a href="https://www.deloitte.com/us/en/insights/industry/retail-distribution/reshaping-customer-loyalty-programs.html" target="_blank" class="source-link">Deloitte</a>
+        </div>
+      </div>
+
+      <div class="trend-card">
+        <div class="trend-num">ТРЕНД /8 · Progreso</div>
+        <h3>Доказ прогресу</h3>
+        <p>Клієнти купують не курс, а доказ прогресу. Мікрокредити — «валюта навичок»: 96% роботодавців вважають, що мікроакредитації підсилюють заявку кандидата.</p>
+        <div style="display:flex;flex-wrap:wrap;gap:5px;margin-top:10px;">
+          <a href="https://assets.ctfassets.net/00atxywtfxvd/2eocGVEBKQlIHuLNaSuK1l/18f31949bff069d78a22daf8869566b7/2025-coursera-learner-outcomes-report.pdf" target="_blank" class="source-link">Coursera 2025</a>
+          <a href="https://www.coursera.org/enterprise/resources/ebooks/micro-credentials-report-2025" target="_blank" class="source-link">Micro-credentials</a>
+          <a href="https://www.oecd.org/en/publications/education-policy-outlook-2025_c3f402ba-en/full-report/overview_010f1d17.html" target="_blank" class="source-link">OECD 2025</a>
+        </div>
+      </div>
+
+      <div class="trend-card">
+        <div class="trend-num">ТРЕНД /9 · Cooperación</div>
+        <h3>Партнерства</h3>
+        <p>EF Education First: компанії, що інвестують у мовну підготовку, бачать +63% залученості персоналу та +47% транскордонної співпраці. Мовні бар'єри коштують $30 млрд/рік.</p>
+        <a href="https://www.ef.com/wwen/" target="_blank" class="source-link">EF Education First</a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- TOOLS -->
+  <section id="tools">
+    <div class="section-header">
+      <div class="section-badge">Технологічний арсенал</div>
+      <div class="section-title">AI-<em>інструменти</em> для мовних шкіл</div>
+    </div>
+
+    <div style="font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--gray-dim);margin-bottom:9px;">Платформи для фідбеку</div>
+    <div class="g2" style="margin-bottom:16px;">
+      <div class="tool-card"><div class="tool-num">LangCorrect</div><div><h4>LangCorrect</h4><p>Пости, правки від носіїв — класно для письма і мікрорефлексій.</p><a href="https://langcorrect.com/" target="_blank" class="source-link">langcorrect.com</a></div></div>
+      <div class="tool-card"><div class="tool-num">HelloTalk</div><div><h4>HelloTalk</h4><p>Чат/voice/video, інструменти виправлень у повідомленнях, можна отримати фідбек від ком'юніті.</p><a href="https://www.hellotalk.com/en/features" target="_blank" class="source-link">hellotalk.com</a></div></div>
+      <div class="tool-card"><div class="tool-num">iTalki</div><div><h4>iTalki</h4><p>Community + tutors — письмові та усні завдання з фідбеком від тьюторів або в ком'юніті.</p><a href="https://apps.apple.com/ua/app/italki-language-learning/id1140000003" target="_blank" class="source-link">italki app</a></div></div>
+      <div class="tool-card"><div class="tool-num">Preply</div><div><h4>Preply</h4><p>Сильний варіант для персонального фідбеку, особливо Speaking. 80% студентів вже використовують AI у навчанні.</p><a href="https://preply.com/" target="_blank" class="source-link">preply.com</a></div></div>
+    </div>
+
+    <div style="font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--gray-dim);margin-bottom:9px;">AI-помічники для іспанської</div>
+    <div class="g3" style="margin-bottom:16px;">
+      <div class="tool-card"><div class="tool-num">Duolingo</div><div><h4>Duolingo Max</h4><p>Roleplay для сценарних діалогів, пояснення помилок та правил.</p><a href="https://www.duolingo.com/help/what-is-duolingo-max" target="_blank" class="source-link">duolingo</a></div></div>
+      <div class="tool-card"><div class="tool-num">Babbel</div><div><h4>Babbel Speak</h4><p>AI-діалоги по сценаріях, м'який вхід у говоріння, підказки під час розмови.</p><a href="https://www.babbel.com/babbel-conversation-practice" target="_blank" class="source-link">babbel</a></div></div>
+      <div class="tool-card"><div class="tool-num">BaseLang</div><div><h4>BaseLang (Spanish)</h4><p>Unlimited 1:1 іспанська з носіями мови. Для максимальної практики.</p><a href="https://baselang.com/" target="_blank" class="source-link">baselang.com</a></div></div>
+      <div class="tool-card"><div class="tool-num">Lingoda</div><div><h4>Lingoda</h4><p>Live-класи з викладачами native-level, групи та приватні заняття.</p><a href="https://www.lingoda.com/en/" target="_blank" class="source-link">lingoda.com</a></div></div>
+      <div class="tool-card"><div class="tool-num">Tandem</div><div><h4>Tandem</h4><p>Мовний обмін: voice notes, аудіо/відео чати з партнерами-носіями.</p><a href="https://tandem.net/" target="_blank" class="source-link">tandem.net</a></div></div>
+      <div class="tool-card"><div class="tool-num">Memrise</div><div><h4>Memrise</h4><p>AI-розмови, місії, багато автентичних відео з живою мовою реальних носіїв.</p><a href="https://www.memrise.com/blog/introducing-membot" target="_blank" class="source-link">memrise</a></div></div>
+    </div>
+
+    <div style="font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--gray-dim);margin-bottom:9px;">Для викладача — конструктори інтерактиву</div>
+    <div class="g3">
+      <div class="tool-card"><div class="tool-num">Kahoot!</div><div><h4>Kahoot! AI</h4><p>Швидко генерувати квізи з тем та матеріалів. AI помічник.</p><a href="https://kahoot.com/ai-tools/" target="_blank" class="source-link">kahoot.com</a></div></div>
+      <div class="tool-card"><div class="tool-num">Wordwall</div><div><h4>Wordwall</h4><p>Конструктор інтерактивних вправ: match-ups, games, quizzes для уроків.</p><a href="https://wordwall.net/" target="_blank" class="source-link">wordwall.net</a></div></div>
+      <div class="tool-card"><div class="tool-num">Wayground</div><div><h4>Wayground (ex-Quizizz)</h4><p>Гейміфіковані квізи/уроки, аналітика, зручно для домашніх перевірок.</p><a href="https://wayground.com/teachers" target="_blank" class="source-link">wayground.com</a></div></div>
+      <div class="tool-card"><div class="tool-num">Anki</div><div><h4>Anki</h4><p>Флешкартки — ідеально для лексики і системного повторення за інтервалами.</p><a href="https://apps.ankiweb.net/" target="_blank" class="source-link">ankiweb.net</a></div></div>
+      <div class="tool-card"><div class="tool-num">LyricsTraining</div><div><h4>LyricsTraining</h4><p>Прокачка listening через пісні у форматі «встав пропуски».</p><a href="https://www.lyricstraining.org/" target="_blank" class="source-link">lyricstraining.org</a></div></div>
+      <div class="tool-card"><div class="tool-num">Busuu</div><div><h4>Busuu Conversations</h4><p>Адаптивні розмови, персоналізований фідбек після кожної сесії.</p><a href="https://www.busuu.com/en/languages/language-learning-with-busuu-conversations" target="_blank" class="source-link">busuu.com</a></div></div>
+    </div>
+
+    <div class="insight">
+      <div class="insight-lbl">Зростаючі інструменти — Exploding Topics</div>
+      <p>Виявлено тенденції, які протягом 2 років стануть маст-хев для шкіл іноземних мов:</p>
+      <div style="display:flex;flex-wrap:wrap;gap:7px;margin-top:9px;">
+        <a href="https://explodingtopics.com/topic/brisk-teaching-tZ7Nvj4Z?period=24" target="_blank" class="source-link">Brisk Teaching · 49.5K</a>
+        <a href="https://explodingtopics.com/topic/talkpal?period=24" target="_blank" class="source-link">TalkPal · 18.1K</a>
+        <a href="https://explodingtopics.com/topic/ttsmaker?period=24" target="_blank" class="source-link">TTSMaker · 165K</a>
+        <a href="https://explodingtopics.com/topic/timeset" target="_blank" class="source-link">Timeset · 18.1K</a>
+        <a href="https://explodingtopics.com/education-topics" target="_blank" class="source-link">Всі EdTech-тренди</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- SPAIN IN UKRAINE -->
+  <section id="spain">
+    <div class="section-header">
+      <div class="section-badge">Ринок та можливості</div>
+      <div class="section-title"><em>Іспанська</em> в Україні 2026</div>
+    </div>
+
+    <div class="g3">
+      <div class="card card-g">
+        <div class="card-top" style="background:var(--green);"></div>
+        <h3>Популярність</h3>
+        <p>Іспанська — стабільний №2 вибір після англійської. У 2025 кількість носіїв/користувачів зросла до 635.7 млн (+30 млн за рік).</p>
+        <ul>
+          <li>Англійська: 64–78% українців</li>
+          <li>Іспанська: ~7.3% (зростає)</li>
+          <li>У світі іспанська — #2 (13% ринку)</li>
+        </ul>
+        <div style="display:flex;flex-wrap:wrap;gap:5px;margin-top:10px;">
+          <a href="https://cervantes.org/es/sobre-nosotros/sala-prensa/notas-prensa/espanol-crece-30-millones-hablantes-ano-5-anterior" target="_blank" class="source-link">Cervantes 2025</a>
+          <a href="https://buki.com.ua/news/iaki-inozemni-movi-naicastise-vivcaiut-ukrayinci-movni-tendenciyi-2025/" target="_blank" class="source-link">BUKI 2025</a>
+        </div>
+      </div>
+      <div class="card card-p">
+        <div class="card-top" style="background:var(--purple);"></div>
+        <h3>Сезонність попиту</h3>
+        <p>Піки інтересу за Google Trends:</p>
+        <ul>
+          <li>Січень–лютий (нові плани)</li>
+          <li>Квітень–червень (весняний старт)</li>
+          <li>Серпень–вересень (масовий набір)</li>
+          <li>Жовтень–листопад (друга хвиля)</li>
+        </ul>
+        <div style="display:flex;flex-wrap:wrap;gap:5px;margin-top:10px;">
+          <a href="https://trends.google.com.ua/trends/explore?geo=UA&q=%D0%86%D1%81%D0%BF%D0%B0%D0%BD%D1%81%D1%8C%D0%BA%D0%B0%20%D0%BC%D0%BE%D0%B2%D0%B0&hl=uk" target="_blank" class="source-link">Trends — Іспанська мова</a>
+          <a href="https://trends.google.com.ua/trends/explore?geo=UA&q=%D1%96%D1%81%D0%BF%D0%B0%D0%BD%D1%81%D1%8C%D0%BA%D0%B0" target="_blank" class="source-link">Trends — Іспанська</a>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Мотивація та бар'єри</h3>
+        <div style="font-size:9.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--green);margin-bottom:7px;">Стимули</div>
+        <ul>
+          <li>38% — кар'єрний розвиток</li>
+          <li>36% — нові знання та дозвілля</li>
+          <li>26% — спілкування за кордоном</li>
+          <li>14% — складання DELE</li>
+        </ul>
+        <div style="font-size:9.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#FF6060;margin:10px 0 7px;">Бар'єри</div>
+        <ul>
+          <li>38% — відсутність часу</li>
+          <li>33% — фінансові труднощі</li>
+          <li>31% — брак мотивації, застарілі методики</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card card-p" style="margin-top:12px;">
+      <div class="card-top" style="background:var(--purple);"></div>
+      <h3>6.2 млн — Українці в Європі · Прямий ринок TuProfe</h3>
+      <p>За УВКБ ООН, до кінця липня 2024 по всій Європі зареєстровано 6.168 млн біженців. Іспанія: 211 325 осіб — втричі більше ніж Франція. Це ключова аудиторія школи.</p>
+      <a href="https://unric.org/en/ukraine-over-6-million-refugees-spread-across-europe/" target="_blank" class="source-link">УВКБ ООН</a>
+    </div>
+
+    <div class="card" style="margin-top:12px;">
+      <h3>Бізнес-виклики шкіл іноземних мов</h3>
+      <div class="g3" style="margin-top:12px;">
+        <div><div style="font-size:9.5px;font-weight:700;color:var(--purple);letter-spacing:.1em;text-transform:uppercase;margin-bottom:5px;">/1 Психологічна втома</div><p style="font-size:12px;color:var(--gray);line-height:1.5;">Імпульсивне навчання — студенти то припиняють, то повертаються. Ускладнює стабільне планування.</p></div>
+        <div><div style="font-size:9.5px;font-weight:700;color:var(--purple);letter-spacing:.1em;text-transform:uppercase;margin-bottom:5px;">/2 Конкуренція з AI</div><p style="font-size:12px;color:var(--gray);line-height:1.5;">80% студентів вже використовують AI (Preply). Диференціація — у говорінні, живому фідбеку, ком'юніті.</p></div>
+        <div><div style="font-size:9.5px;font-weight:700;color:var(--purple);letter-spacing:.1em;text-transform:uppercase;margin-bottom:5px;">/3 Перевага українських брендів</div><p style="font-size:12px;color:var(--gray);line-height:1.5;">74% споживачів у 2024 р. — за українські бренди (Gradus). TuProfe виграє в цьому контексті.</p></div>
+        <div><div style="font-size:9.5px;font-weight:700;color:var(--purple);letter-spacing:.1em;text-transform:uppercase;margin-bottom:5px;">/4 Платоспроможність</div><p style="font-size:12px;color:var(--gray);line-height:1.5;">Аудиторія чутливіша до ціни, довше обирає. Середня ціна іспанської — 449 грн/год (BUKI 2025).</p></div>
+        <div><div style="font-size:9.5px;font-weight:700;color:var(--purple);letter-spacing:.1em;text-transform:uppercase;margin-bottom:5px;">/5 Енергетичні ризики</div><p style="font-size:12px;color:var(--gray);line-height:1.5;">Збої світла = зриви уроків, вища втома, більше відтоків. Потрібен протокол дій для команди.</p></div>
+        <div><div style="font-size:9.5px;font-weight:700;color:var(--purple);letter-spacing:.1em;text-transform:uppercase;margin-bottom:5px;">/6 Нові очікування від домашки</div><p style="font-size:12px;color:var(--gray);line-height:1.5;">Тестування без говоріння знецінюються. Потрібен перехід до рольових діалогів, аудіо/відео форматів.</p></div>
+      </div>
+      <a href="https://hub.kyivstar.ua/articles/ed-tech-biznes-v-ukrayini-yak-rozvivayetsya-rinok-czifrovoyi-osviti" target="_blank" class="source-link" style="margin-top:12px;">EdTech в Україні — дослідження</a>
+    </div>
+  </section>
+
+</div>
+
+<!-- BLOCK 2 -->
+<div class="block-divider"><span style="font-size:10px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:rgba(123,108,246,0.8);">Блок /2</span><strong>Аналіз конкурентів</strong></div>
+
+<div class="container">
+  <section id="competitors">
+    <div class="section-header">
+      <div class="section-badge">8 Конкурентів проаналізовано</div>
+      <div class="section-title">Хто <em>викладає</em> поряд</div>
+    </div>
+
+    <div class="g2">
+
+      <div class="comp-card">
+        <div class="comp-head">
+          <span class="comp-name">Evermore.school</span>
+          <span class="comp-tag" style="background:rgba(46,204,122,0.15);color:var(--green);">25/35</span>
+          <a href="https://www.instagram.com/evermore.school/" target="_blank" class="source-link" style="margin-left:auto;">IG</a>
+          <a href="https://t.me/evermoreschool" target="_blank" class="source-link">TG</a>
+          <a href="https://evermore.com.ua/" target="_blank" class="source-link">Сайт</a>
+        </div>
+        <div class="comp-body">
+          <div style="font-size:11px;font-style:italic;color:var(--gray-dim);border-left:2px solid var(--purple);padding-left:10px;margin-bottom:4px;">«Мова, яка з тобою НАЗАВЖДИ»</div>
+          <div class="comp-row"><div class="comp-ico">✅</div><p>З перших повідомлень задають тон безпеки помилок. Одразу дають картину формату (Zoom/Miro). Правильно кваліфікують ліда.</p></div>
+          <div class="comp-row"><div class="comp-ico">❌</div><p>Суха відповідь без альтернатив на запит про обідні групи. Не питають ціль і контекст при очевидному сигналі «надовго».</p></div>
+          <a href="https://drive.google.com/file/d/1q0aJkaA_f6Tb2UE_gRgkA448MXjsvak9/view?usp=drive_link" target="_blank" class="source-link">Запис уроку</a>
+        </div>
+        <div class="comp-prices">
+          <span class="price-pill">Групові: 450 грн</span>
+          <span class="price-pill">Парні: 1100 грн</span>
+          <span class="price-pill">Індивідуальні: 850 грн</span>
+          <span class="price-pill">Корпоративні: 850–1500 грн</span>
+        </div>
+      </div>
+
+      <div class="comp-card">
+        <div class="comp-head">
+          <span class="comp-name">Espanita 🏆</span>
+          <span class="comp-tag" style="background:rgba(46,204,122,0.2);color:var(--green);">30/35</span>
+          <a href="https://www.instagram.com/espanita_ua/" target="_blank" class="source-link" style="margin-left:auto;">IG</a>
+          <a href="https://t.me/espanitaua" target="_blank" class="source-link">TG</a>
+          <a href="https://espanita.com.ua/" target="_blank" class="source-link">Сайт</a>
+        </div>
+        <div class="comp-body">
+          <div style="font-size:11px;font-style:italic;color:var(--gray-dim);border-left:2px solid var(--purple);padding-left:10px;margin-bottom:4px;">«Іспанська, що надихає»</div>
+          <div class="comp-row"><div class="comp-ico">✅</div><p>Стартують з кваліфікації і контексту. Конкретика по форматах. Власна платформа. Чіткий опис результату та часових рамок кожного рівня.</p></div>
+          <div class="comp-row"><div class="comp-ico">❌</div><p>Тон місцями сухий. Запит про вибір викладача «під себе» не відпрацьований. Не завжди ведуть до рішення.</p></div>
+          <a href="https://www.youtube.com/watch?v=k044Zxpurh8" target="_blank" class="source-link">Запис уроку (YouTube)</a>
+        </div>
+        <div class="comp-prices">
+          <span class="price-pill">Групові: 435 грн</span>
+          <span class="price-pill">Парні: 1000 грн</span>
+          <span class="price-pill">Індив. A1: 800 грн</span>
+          <span class="price-pill">Індив. B2: 1000 грн</span>
+          <span class="price-pill">Інтенсив: 460 грн</span>
+        </div>
+      </div>
+
+      <div class="comp-card">
+        <div class="comp-head">
+          <span class="comp-name">Con cariño</span>
+          <span class="comp-tag" style="background:rgba(123,108,246,0.15);color:var(--purple-light);">23/35</span>
+          <a href="https://www.instagram.com/concrn__/" target="_blank" class="source-link" style="margin-left:auto;">IG</a>
+          <a href="https://drive.google.com/file/d/1BswnC_M3uMgd909v2jkEx8utdKWYkSXD/view" target="_blank" class="source-link">Запис уроку</a>
+        </div>
+        <div class="comp-body">
+          <div style="font-size:11px;font-style:italic;color:var(--gray-dim);border-left:2px solid var(--purple);padding-left:10px;margin-bottom:4px;">«Іспанська мова з любов'ю»</div>
+          <div class="comp-row"><div class="comp-ico">✅</div><p>Одразу дають вибір форматів і ціну — прозоро. Добре пояснюють логіку школи та підхід, а не лише прайс.</p></div>
+          <div class="comp-row"><div class="comp-ico">❌</div><p>Сервісна частина в кінці слабка. Немає чіткого наступного кроку після великого пояснення.</p></div>
+        </div>
+        <div class="comp-prices">
+          <span class="price-pill">Групові: 450 грн</span>
+          <span class="price-pill">Парні: 500 грн</span>
+          <span class="price-pill">Індивідуальні: 750 грн</span>
+          <span class="price-pill">Міні-курс: 4000 грн</span>
+        </div>
+      </div>
+
+      <div class="comp-card">
+        <div class="comp-head">
+          <span class="comp-name">Priority Language School 🥇</span>
+          <span class="comp-tag" style="background:rgba(46,204,122,0.2);color:var(--green);">31/35</span>
+          <a href="https://www.instagram.com/priorityschool/" target="_blank" class="source-link" style="margin-left:auto;">IG</a>
+          <a href="https://t.me/priority_school" target="_blank" class="source-link">TG</a>
+          <a href="https://priority-school.com/ua/" target="_blank" class="source-link">Сайт</a>
+        </div>
+        <div class="comp-body">
+          <div style="font-size:11px;font-style:italic;color:var(--gray-dim);border-left:2px solid var(--purple);padding-left:10px;margin-bottom:4px;">«Іспанська, що надихає»</div>
+          <div class="comp-row"><div class="comp-ico">✅</div><p>Структурна подача форматів і цін. Чітка градація викладачів (досвід, освіта, рівні). Правильно кваліфікують перед підбором.</p></div>
+          <div class="comp-row"><div class="comp-ico">❌</div><p>Надто багато тексту з першого кроку — у чаті це перевантажує і знижує конверсію.</p></div>
+        </div>
+        <div class="comp-prices">
+          <span class="price-pill">Групові: 700 грн</span>
+          <span class="price-pill">Індив. основний: 950 грн</span>
+          <span class="price-pill">Індив. старший: 1300 грн</span>
+        </div>
+      </div>
+
+      <div class="comp-card">
+        <div class="comp-head">
+          <span class="comp-name">Escuela Espacio</span>
+          <span class="comp-tag" style="background:rgba(123,108,246,0.15);color:var(--purple-light);">22/35</span>
+          <a href="https://www.instagram.com/escuela_espacio" target="_blank" class="source-link" style="margin-left:auto;">IG</a>
+          <a href="https://t.me/espacioescuela_bot" target="_blank" class="source-link">TG-бот</a>
+          <a href="https://di-espacio.com/school" target="_blank" class="source-link">Сайт</a>
+        </div>
+        <div class="comp-body">
+          <div style="font-size:11px;font-style:italic;color:var(--gray-dim);border-left:2px solid var(--purple);padding-left:10px;margin-bottom:4px;">«Школа для тих, хто любить розвиватися»</div>
+          <div class="comp-row"><div class="comp-ico">✅</div><p>Кожен учень має простір у Notion. Людяний тон. Канва, Miro, Quizlet — інтерактивні уроки. Чіткий опис методики.</p></div>
+          <div class="comp-row"><div class="comp-ico">❌</div><p>Перекидання в Telegram як бар'єр — вбиває відчуття турботи в кінці воронки.</p></div>
+        </div>
+        <div class="comp-prices">
+          <span class="price-pill">Групові: 450 грн</span>
+          <span class="price-pill">Парні: 550 грн</span>
+          <span class="price-pill">Індивідуальні: 800 грн</span>
+          <span class="price-pill">Розмовні: 450 грн</span>
+        </div>
+      </div>
+
+      <div class="comp-card">
+        <div class="comp-head">
+          <span class="comp-name">NezabuvSchool</span>
+          <span class="comp-tag" style="background:rgba(255,80,80,0.15);color:#FF8080;">15/35</span>
+          <a href="https://www.instagram.com/nezabuvschool/" target="_blank" class="source-link" style="margin-left:auto;">IG</a>
+        </div>
+        <div class="comp-body">
+          <div style="font-size:11px;font-style:italic;color:var(--gray-dim);border-left:2px solid var(--purple);padding-left:10px;margin-bottom:4px;">«NezabuvSchool — і голову вдома не забув!»</div>
+          <div class="comp-row"><div class="comp-ico">✅</div><p>Сучасний підхід: меми, TikTok, реальні ситуативи. Висока унікальність позиціонування, молодіжний вайб.</p></div>
+          <div class="comp-row"><div class="comp-ico">❌</div><p>Відсилають у сторіс замість відповіді в чаті. Немає реальної методики. Мало кваліфікації ліда.</p></div>
+        </div>
+        <div class="comp-prices">
+          <span class="price-pill">Групові: 427 грн</span>
+          <span class="price-pill">Парні: 522 грн</span>
+          <span class="price-pill">Індивідуальні: 617 грн</span>
+        </div>
+      </div>
+
+      <div class="comp-card">
+        <div class="comp-head">
+          <span class="comp-name">Spanish MK</span>
+          <span class="comp-tag" style="background:rgba(123,108,246,0.12);color:var(--purple-light);">21/35</span>
+          <a href="https://www.instagram.com/spanish_mk/" target="_blank" class="source-link" style="margin-left:auto;">IG</a>
+        </div>
+        <div class="comp-body">
+          <div style="font-size:11px;font-style:italic;color:var(--gray-dim);border-left:2px solid var(--purple);padding-left:10px;margin-bottom:4px;">«Інтерактивно, ефективно та цікаво»</div>
+          <div class="comp-row"><div class="comp-ico">✅</div><p>Швидко дають структуру форматів і цін. Запитують рівень і формат — кваліфікують.</p></div>
+          <div class="comp-row"><div class="comp-ico">❌</div><p>Повільна реакція і великі паузи між повідомленнями — вбиває інтерес ліда.</p></div>
+        </div>
+        <div class="comp-prices">
+          <span class="price-pill">Групові до А2: 400 грн</span>
+          <span class="price-pill">Групові В1–2: 450 грн</span>
+          <span class="price-pill">Індив. до А2: 600 грн</span>
+          <span class="price-pill">Індив. В1–2: 650 грн</span>
+        </div>
+      </div>
+
+      <div class="comp-card">
+        <div class="comp-head">
+          <span class="comp-name">Insha.mova</span>
+          <span class="comp-tag" style="background:rgba(255,80,80,0.12);color:#FF8080;">11/35</span>
+          <a href="https://www.instagram.com/insha.mova/" target="_blank" class="source-link" style="margin-left:auto;">IG</a>
+        </div>
+        <div class="comp-body">
+          <div class="comp-row"><div class="comp-ico">❌</div><p>Слабка комунікація, немає системності. Нижня оцінка серед усіх конкурентів по більшості критеріїв.</p></div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="insight">
+      <div class="insight-lbl">Порівняльна таблиця конкурентів</div>
+      <p>Оцінка по 7 критеріям: Візуальний стиль, Комунікація, Експертиза, Регулярність, Прозорість, Опційність, Унікальність.</p>
+      <a href="https://docs.google.com/spreadsheets/d/1PeXUPsWPXVnzUCsYf_YiShunH63Px-6TiC9skfmUk_k/edit?usp=sharing" target="_blank" class="source-link" style="margin-top:9px;display:inline-flex;">Відкрити таблицю Google Sheets</a>
+    </div>
+  </section>
+
+</div>
+
+<!-- BLOCK 3 -->
+<div class="block-divider"><span style="font-size:10px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:rgba(123,108,246,0.8);">Блок /3</span><strong>Дослідження аудиторії</strong></div>
+
+<div class="container">
+
+  <section id="audience">
+    <div class="section-header">
+      <div class="section-badge">100+ Респондентів · 2026</div>
+      <div class="section-title">Що хоче <em>аудиторія</em></div>
+    </div>
+
+    <div class="g3">
+      <div class="card card-g">
+        <div class="card-top" style="background:var(--green);"></div>
+        <h3>Студенти TuProfe (27)</h3>
+        <p>Опитування + 5 глибинних інтерв'ю.</p>
+        <ul>
+          <li>50% — в Іспанії, 39% — в Україні</li>
+          <li>Ядро: 26–35 та 35–44 роки</li>
+          <li>64% вчать для побутового спілкування</li>
+          <li>Google-пошук: 63%</li>
+        </ul>
+        <a href="https://drive.google.com/file/d/1CRr9Sh8g21ShnZSGFZaiDVzfzublaWED/view" target="_blank" class="source-link">Повне дослідження</a>
+      </div>
+      <div class="card card-p">
+        <div class="card-top" style="background:var(--purple);"></div>
+        <h3>Викладачі TuProfe (3+)</h3>
+        <p>Глибинні інтерв'ю з викладачами та керівниками.</p>
+        <ul>
+          <li>Драйвер лояльності №1 — адаптивний викладач</li>
+          <li>Структура і команда — основний плюс</li>
+          <li>Методична підтримка = впевненість</li>
+          <li>Платформа потребує вдосконалення</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Студенти ринку (71)</h3>
+        <p>Вивчають різні іноземні мови. Потреби та очікування.</p>
+        <ul>
+          <li>Іспанська — мова №1 за симпатією</li>
+          <li>Speaking-first — ключова цінність</li>
+          <li>Готові платити 5000–7000 грн/8 уроків</li>
+          <li>Персональні онлайн-уроки — лідер</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="g2" style="margin-top:12px;">
+      <div class="barrier-card">
+        <div style="font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--green);margin-bottom:13px;">Ключові інсайти з інтерв'ю</div>
+        <div class="barrier-row"><div class="barrier-num">/1</div><div><strong>Іспанська — інструмент адаптації</strong><p>У всіх 5 студентів іспанська вплетена в реальність еміграції. Цінність = допомагає жити і вирішувати задачі щодня.</p></div></div>
+        <div class="barrier-row"><div class="barrier-num">/2</div><div><strong>Викладач — ключовий драйвер лояльності</strong><p>Незалежно від платформи, найемоційніші позитивні оцінки — про терпіння та адаптивність викладача.</p></div></div>
+        <div class="barrier-row"><div class="barrier-num">/3</div><div><strong>Граматика vs говоріння</strong><p>Студенти відчувають перекіс. Говоріння і практична лексика — постійний критерій цінності.</p></div></div>
+        <div class="barrier-row"><div class="barrier-num">/4</div><div><strong>Платформа потребує вдосконалення</strong><p>Функціональна, але демотивує на початковому рівні (жорстке рахування помилок). Потребує покращення UX.</p></div></div>
+      </div>
+      <div class="barrier-card">
+        <div style="font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--purple-light);margin-bottom:13px;">Що хочуть від навчання</div>
+        <div class="barrier-row"><div class="barrier-num">1</div><div><strong>Розмовна практика в реальних сценаріях</strong><p>Speaking-first: кафе, лікар, оренда, робота — не академічні теми.</p></div></div>
+        <div class="barrier-row"><div class="barrier-num">2</div><div><strong>Видимий прогрес</strong><p>Було/стало, регулярні чек-поінти, сертифікати та бейджі після модулів.</p></div></div>
+        <div class="barrier-row"><div class="barrier-num">3</div><div><strong>Гнучкий графік</strong><p>Навчання має інтегруватись у рутину, а не гальмувати її.</p></div></div>
+        <div class="barrier-row"><div class="barrier-num">4</div><div><strong>Живе ком'юніті</strong><p>Telegram-клуб, мовні клуби, можливість ділитись досвідом і знайомитись.</p></div></div>
+        <div class="barrier-row"><div class="barrier-num">5</div><div><strong>Безпечне середовище</strong><p>Не страшно помилитися. Підтримка, а не тиск.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SEGMENTS -->
+  <section id="segments">
+    <div class="section-header">
+      <div class="section-badge">Визначення аудиторії</div>
+      <div class="section-title">5 Сегментів <em>ЦА</em></div>
+    </div>
+
+    <div class="g2">
+
+      <div class="seg-card">
+        <div class="seg-head" style="background:rgba(46,204,122,0.06);">
+          <div class="seg-badge" style="background:rgba(46,204,122,0.2);color:var(--green);">Сегмент /1</div>
+          <div class="seg-name">Іммігранти</div>
+          <div class="seg-meta">Для життя в іспаномовній країні · 25–35 · Часто сім'ї</div>
+        </div>
+        <div class="seg-body">
+          <p>Іспанська — інструмент виживання і нового старту. Практичні теми: лікар, аптека, банк, школа для дитини, оренда квартири, документи та легалізація.</p>
+          <div class="seg-win">
+            <div class="seg-win-title">Як завоювати →</div>
+            <ul>
+              <li>Уроки-сценарії реального побуту (не академічна програма)</li>
+              <li>Шаблони фраз, чеклісти «аптека/лікар», аудіо вимови</li>
+              <li>Атмосфера де не соромно помилитися і перепитати</li>
+              <li>Чіткий маршрут: що вчимо, навіщо, контрольні точки</li>
+              <li>Мікс: індивідуальні + speaking-практика в групі</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="seg-card">
+        <div class="seg-head" style="background:rgba(123,108,246,0.06);">
+          <div class="seg-badge" style="background:rgba(123,108,246,0.2);color:var(--purple-light);">Сегмент /2</div>
+          <div class="seg-name">Кар'єристи</div>
+          <div class="seg-meta">Для кар'єри / роботи в іспанській компанії · ROI-мислення</div>
+        </div>
+        <div class="seg-body">
+          <p>Іспанська як кар'єрний апгрейд. Впевнена комунікація на дзвінках, follow-up листи, тонке розуміння soft skills у іспаномовному середовищі. Мінімум романтики — максимум результату.</p>
+          <div class="seg-win">
+            <div class="seg-win-title">Як завоювати →</div>
+            <ul>
+              <li>Бізнес-контент: переговори, презентації, ділове листування</li>
+              <li>Мікроформати — можна наздогнати асинхронно</li>
+              <li>Викладач-партнер (не наставник) з діловим досвідом</li>
+              <li>Прикладні чеклісти, шаблони, міні-підказки для роботи</li>
+              <li>Мікрогрупи зі схожими за профілем студентами</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="seg-card">
+        <div class="seg-head" style="background:rgba(204,239,56,0.05);">
+          <div class="seg-badge" style="background:rgba(204,239,56,0.18);color:#8AA800;">Сегмент /3</div>
+          <div class="seg-name">Гедоністи</div>
+          <div class="seg-meta">Для себе · Хобі, культура, саморозвиток · Ритуал</div>
+        </div>
+        <div class="seg-body">
+          <p>Вчать мову не тому, що треба, а тому що хочуть. Іспанська — задоволення, ритуал, частина стилю. Цінують естетику, формат спілкування, спільноту — «моя година для себе».</p>
+          <div class="seg-win">
+            <div class="seg-win-title">Як завоювати →</div>
+            <ul>
+              <li>Легкі формати: подкасти, «слово тижня», асинхрон</li>
+              <li>Тематичні курси: гастрономія, кіно, культура Іспанії</li>
+              <li>Спільнота за інтересами: кіно, рецепти, подорожі</li>
+              <li>Емоційна винагорода від прогресу (розумію пісню/мем)</li>
+              <li>Школа як естетичний бренд, а не просто курси</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="seg-card">
+        <div class="seg-head" style="background:rgba(255,180,0,0.05);">
+          <div class="seg-badge" style="background:rgba(255,180,0,0.18);color:#B08000;">Сегмент /4</div>
+          <div class="seg-name">Студенти</div>
+          <div class="seg-meta">Для навчання / вступу у ВНЗ · 16–23 роки</div>
+        </div>
+        <div class="seg-body">
+          <p>Іспанська — квиток у світ. Часто губляться: які іспити DELE, який рівень, де відповіді? Потребують впорядкованості, простого пояснення складного, підтримки та натхнення.</p>
+          <div class="seg-win">
+            <div class="seg-win-title">Як завоювати →</div>
+            <ul>
+              <li>Чіткий план по рівнях DELE: дедлайни, документи, тести</li>
+              <li>Викладач-навігатор, який проводить через процес</li>
+              <li>Естетика StudyTok/YouTube — живий і динамічний тон</li>
+              <li>Гібридність: лайв-зустрічі + модулі в записі</li>
+              <li>Регулярні репетиції іспиту для зняття тривоги</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="seg-card" style="grid-column:span 2;">
+        <div class="seg-head" style="background:rgba(100,150,255,0.05);">
+          <div class="seg-badge" style="background:rgba(100,150,255,0.18);color:#6090CC;">Сегмент /5</div>
+          <div class="seg-name">Батьки</div>
+          <div class="seg-meta">Для навчання дітей · Прагматичний підхід · Школа як партнер</div>
+        </div>
+        <div class="seg-body">
+          <p>Хочуть не ще один гурток, а навичку для адаптації в новій країні або сильнішого старту. Прагматичність: якість викладача, результат, дисципліна без тиску. Школа бере на себе менеджмент процесу.</p>
+          <div class="seg-win">
+            <div class="seg-win-title">Як завоювати →</div>
+            <ul>
+              <li>Зрозуміла система: діагностика рівня, план по цілях, контрольні точки</li>
+              <li>Короткі апдейти батькам: що вивчили, де просідає, що далі</li>
+              <li>Динамічні уроки для дітей: ігри, діалоги, мінімум сухої граматики</li>
+              <li>Домашка коротка і зрозуміла — дитина не зливається, батьки не стають репетиторами</li>
+              <li>Гнучкий формат + можливість переносу без стресу</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="card" style="margin-top:12px;">
+      <h3>Профіль аудиторії TuProfe (аналіз 2025)</h3>
+      <div class="g4" style="margin-top:13px;">
+        <div><div style="font-size:9.5px;font-weight:700;color:var(--gray-dim);letter-spacing:.1em;text-transform:uppercase;margin-bottom:5px;">Стать</div><div style="font-size:22px;font-weight:900;color:var(--purple);">78–82%</div><div style="font-size:11px;color:var(--gray);">Жінки / 18–22% Чоловіки</div></div>
+        <div><div style="font-size:9.5px;font-weight:700;color:var(--gray-dim);letter-spacing:.1em;text-transform:uppercase;margin-bottom:5px;">Ядро аудиторії</div><div style="font-size:22px;font-weight:900;color:var(--purple);">25–44</div><div style="font-size:11px;color:var(--gray);">67% студентів (ядро 25–34)</div></div>
+        <div><div style="font-size:9.5px;font-weight:700;color:var(--gray-dim);letter-spacing:.1em;text-transform:uppercase;margin-bottom:5px;">Локація #1</div><div style="font-size:22px;font-weight:900;color:var(--green);">Іспанія</div><div style="font-size:11px;color:var(--gray);">46% студентів — там, де потрібна мова</div></div>
+        <div><div style="font-size:9.5px;font-weight:700;color:var(--gray-dim);letter-spacing:.1em;text-transform:uppercase;margin-bottom:5px;">Канал залучення</div><div style="font-size:22px;font-weight:900;color:var(--green);">47%</div><div style="font-size:11px;color:var(--gray);">Google-пошук, 34% — рекомендації</div></div>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<!-- BLOCK 4 -->
+<div class="block-divider"><span style="font-size:10px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:rgba(123,108,246,0.8);">Блок /4</span><strong>Аналіз попередньої діяльності</strong></div>
+
+<div class="container">
+
+  <section id="cjm">
+    <div class="section-header">
+      <div class="section-badge">Customer Journey Map</div>
+      <div class="section-title">Шлях <em>клієнта</em> та бар'єри</div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-bottom:14px;">
+      <div style="background:rgba(46,204,122,0.08);border:1px solid rgba(46,204,122,0.2);border-radius:12px;padding:16px;text-align:center;">
+        <div style="font-size:9px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--green);margin-bottom:7px;">/1</div>
+        <div style="font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:.02em;color:var(--white);margin-bottom:5px;">Виявлення потреби</div>
+        <div style="font-size:10px;color:var(--gray);">Переїзд, кар'єра, подорожі, навчання дитини</div>
+      </div>
+      <div style="background:rgba(123,108,246,0.08);border:1px solid rgba(123,108,246,0.2);border-radius:12px;padding:16px;text-align:center;">
+        <div style="font-size:9px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--purple);margin-bottom:7px;">/2</div>
+        <div style="font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:.02em;color:var(--white);margin-bottom:5px;">Пошук школи</div>
+        <div style="font-size:10px;color:var(--gray);">Google 47%, рекомендації 34%, Instagram 11%</div>
+      </div>
+      <div style="background:rgba(123,108,246,0.08);border:1px solid rgba(123,108,246,0.2);border-radius:12px;padding:16px;text-align:center;">
+        <div style="font-size:9px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--purple);margin-bottom:7px;">/3</div>
+        <div style="font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:.02em;color:var(--white);margin-bottom:5px;">Контакт з менеджером</div>
+        <div style="font-size:10px;color:var(--gray);">Перший дотик: тон, кваліфікація, next step</div>
+      </div>
+      <div style="background:rgba(123,108,246,0.08);border:1px solid rgba(123,108,246,0.2);border-radius:12px;padding:16px;text-align:center;">
+        <div style="font-size:9px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--purple);margin-bottom:7px;">/4</div>
+        <div style="font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:.02em;color:var(--white);margin-bottom:5px;">Старт навчання</div>
+        <div style="font-size:10px;color:var(--gray);">Онбординг, платформа, перший урок, звичка</div>
+      </div>
+      <div style="background:rgba(46,204,122,0.08);border:1px solid rgba(46,204,122,0.2);border-radius:12px;padding:16px;text-align:center;">
+        <div style="font-size:9px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--green);margin-bottom:7px;">/5</div>
+        <div style="font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:.02em;color:var(--white);margin-bottom:5px;">Рекомендація</div>
+        <div style="font-size:10px;color:var(--gray);">Відгуки, позначки, реферальна система</div>
+      </div>
+    </div>
+
+    <div class="g2">
+      <div class="barrier-card">
+        <div style="font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--green);margin-bottom:12px;">Емоційні бар'єри до старту</div>
+        <div class="barrier-row"><div class="barrier-num">/1</div><div><strong>Страх говорити</strong><p>«Боюсь звучати безглуздо / з акцентом»</p></div></div>
+        <div class="barrier-row"><div class="barrier-num">/2</div><div><strong>Невпевненість у собі</strong><p>«У мене не вийде, це складна мова»</p></div></div>
+        <div class="barrier-row"><div class="barrier-num">/3</div><div><strong>Бар'єр перед стартом</strong><p>«Не знаю, з чого почати» або «не хочу знову з 0»</p></div></div>
+        <div class="barrier-row"><div class="barrier-num">/4</div><div><strong>Досвід нудного навчання</strong><p>«Знов буде як у школі»</p></div></div>
+        <div class="barrier-row"><div class="barrier-num">/5</div><div><strong>Сором бути найслабшим</strong><p>«У групі всі кращі за мене»</p></div></div>
+      </div>
+      <div class="barrier-card">
+        <div style="font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--purple-light);margin-bottom:12px;">Раціональні бар'єри</div>
+        <div class="barrier-row"><div class="barrier-num">/1</div><div><strong>Бракує часу</strong><p>«Щільний графік, складно вбудувати у рутину»</p></div></div>
+        <div class="barrier-row"><div class="barrier-num">/2</div><div><strong>Висока ціна</strong><p>«Курс здається дорогим порівняно з іншими»</p></div></div>
+        <div class="barrier-row"><div class="barrier-num">/3</div><div><strong>Відсутність чіткої мети</strong><p>«Навіщо мені це? Може, потім»</p></div></div>
+        <div class="barrier-row"><div class="barrier-num">/4</div><div><strong>Страх повільного прогресу</strong><p>«Зазвичай після навчання нічого не пам'ятаю»</p></div></div>
+        <div class="barrier-row"><div class="barrier-num">/5</div><div><strong>Складність граматики</strong><p>«Роди, часи, всі ці правила — заплутано»</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SWOT -->
+  <section id="swot">
+    <div class="section-header">
+      <div class="section-badge">Стратегічний аналіз</div>
+      <div class="section-title"><em>SWOT</em>-аналіз TuProfe</div>
+    </div>
+
+    <div class="swot-grid">
+      <div class="swot-card swot-s">
+        <div class="swot-title"><span style="color:var(--green);">S</span> Сильні сторони<div class="swot-score" style="color:var(--green);">/36</div></div>
+        <ul>
+          <li>Сильна база навчання: зрозумілі формати та програма <em style="opacity:.6">(9 балів)</em></li>
+          <li>Соціальний доказ та репутаційний капітал <em style="opacity:.6">(9 балів)</em></li>
+          <li>Наявність власної платформи — потенційна диференціація <em style="opacity:.6">(6 балів)</em></li>
+          <li>Викладачі вболівають за результати студентів <em style="opacity:.6">(6 балів)</em></li>
+          <li>Доступна вартість та відповідність ціна/якість <em style="opacity:.6">(4 бали)</em></li>
+          <li>Людяність сервісу та обличчя бренду у контенті <em style="opacity:.6">(2 бали)</em></li>
+        </ul>
+      </div>
+      <div class="swot-card swot-w">
+        <div class="swot-title"><span style="color:#FF5050;">W</span> Слабкі сторони<div class="swot-score" style="color:#FF5050;">/-38</div></div>
+        <ul>
+          <li>Нерівномірна якість комунікації менеджерів <em style="opacity:.6">(-9 балів)</em></li>
+          <li>Недостатньо розмовної практики для студентів <em style="opacity:.6">(-9 балів)</em></li>
+          <li>Платформа не продана як ключова перевага <em style="opacity:.6">(-6 балів)</em></li>
+          <li>Розрив між обіцянкою та фактичним сервісом <em style="opacity:.6">(-4 бали)</em></li>
+          <li>Низька опціональність у пропозиції <em style="opacity:.6">(-4 бали)</em></li>
+          <li>Застаріла інформація у матеріалах навчання <em style="opacity:.6">(-4 бали)</em></li>
+          <li>Відсутність емоційного метчу зі студентами <em style="opacity:.6">(-2 бали)</em></li>
+        </ul>
+      </div>
+      <div class="swot-card swot-o">
+        <div class="swot-title"><span style="color:var(--purple-light);">O</span> Можливості<div class="swot-score" style="color:var(--purple-light);">/38</div></div>
+        <ul>
+          <li>Оновлення методики: більше розмовної практики, сленг <em style="opacity:.6">(9 балів)</em></li>
+          <li>Продуктова сегментація за мотиваціями (5 треків) <em style="opacity:.6">(9 балів)</em></li>
+          <li>Сервісна стандартизація та CRM <em style="opacity:.6">(6 балів)</em></li>
+          <li>Запуск реферальної системи <em style="opacity:.6">(4 бали)</em></li>
+          <li>Залучення трендів ринку у навчальні процеси <em style="opacity:.6">(4 бали)</em></li>
+          <li>Ком'юніті-елементи: клуби, чати, події <em style="opacity:.6">(4 бали)</em></li>
+          <li>Дизайн-система та візуальна впізнаваність <em style="opacity:.6">(2 бали)</em></li>
+        </ul>
+      </div>
+      <div class="swot-card swot-t">
+        <div class="swot-title"><span style="color:#FFB400;">T</span> Загрози<div class="swot-score" style="color:#FFB400;">/-43</div></div>
+        <ul>
+          <li>Висока конкуренція з агресивним маркетингом <em style="opacity:.6">(-9 балів)</em></li>
+          <li>Перевантаження команди та ризик вигорання <em style="opacity:.6">(-9 балів)</em></li>
+          <li>Ризик втрати якості при масштабуванні <em style="opacity:.6">(-6 балів)</em></li>
+          <li>Економічна чутливість споживачів <em style="opacity:.6">(-6 балів)</em></li>
+          <li>Загальна втома від онлайн-навчання <em style="opacity:.6">(-4 бали)</em></li>
+          <li>Конкуренція з боку платформ та AI-додатків <em style="opacity:.6">(-4 бали)</em></li>
+          <li>Перехід викладачів до конкурентів <em style="opacity:.6">(-4 бали)</em></li>
+          <li>Зміни в освітній політиці <em style="opacity:.6">(-1 бал)</em></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="insight">
+      <div class="insight-lbl">Баланс SWOT</div>
+      <p><strong>Внутрішня сила</strong> = S − W = 36 − 38 = <strong style="color:#FF9090;">−2</strong> (мінімальний дефіцит, є чітко де підтягнути)<br>
+      <strong>Зовнішній тиск</strong> = O − T = 38 − 43 = <strong style="color:#FF9090;">−5</strong> (ринок тиснить, але можливостей достатньо для росту)</p>
+    </div>
+  </section>
+
+  <!-- DIFFERENTIATION -->
+  <section id="differentiation">
+    <div class="section-header">
+      <div class="section-badge">Стратегічні пріоритети</div>
+      <div class="section-title">Де <em>диференціація</em> TuProfe</div>
+    </div>
+
+    <div class="big-section" style="margin-bottom:14px;">
+      <h2>Потрібно зробити <em>на 20% більше</em> за інших</h2>
+      <p style="font-size:13px;color:var(--gray);margin-top:12px;line-height:1.65;position:relative;">Експертність, сервісність та продукт — гігієнічна база, без якої все інше — інфоциганство. Вони вже є у TuProfe і дають фору перед конкурентами. Але є ще 4 категорії, де захована велика потенційна робота.</p>
+    </div>
+
+    <div style="display:flex;flex-direction:column;gap:8px;">
+      <div class="diff-row">
+        <div class="diff-key">Експертність</div>
+        <div class="diff-val">Слабка комунікація у конкурентів — наша сильна сторона. Потрібно підтверджувати регулярно.</div>
+        <div class="diff-level"><div class="diff-dot high"></div><div class="diff-dot high"></div><div class="diff-dot high"></div></div>
+      </div>
+      <div class="diff-row">
+        <div class="diff-key">Сервісність</div>
+        <div class="diff-val">Високий рівень загалом. Потребує інвестицій та роботи з командою. Перевіряти щомісяця.</div>
+        <div class="diff-level"><div class="diff-dot high"></div><div class="diff-dot high"></div><div class="diff-dot active"></div></div>
+      </div>
+      <div class="diff-row">
+        <div class="diff-key">Продукт</div>
+        <div class="diff-val">Є сильний продукт, але потребує вдосконалення функціоналу та додавання сучасного контексту.</div>
+        <div class="diff-level"><div class="diff-dot high"></div><div class="diff-dot active"></div><div class="diff-dot active"></div></div>
+      </div>
+      <div class="diff-row" style="border:1px solid rgba(123,108,246,0.4);background:rgba(123,108,246,0.06);">
+        <div class="diff-key" style="color:var(--purple-light);">⚡ Асортиментність</div>
+        <div class="diff-val">Обмеження, що не дозволяють закрити ліда «тут і зараз». Робота зі скриптами, новими форматами та треками.</div>
+        <div class="diff-level"><div class="diff-dot active"></div><div class="diff-dot active"></div><div class="diff-dot"></div></div>
+      </div>
+      <div class="diff-row" style="border:1px solid rgba(123,108,246,0.4);background:rgba(123,108,246,0.06);">
+        <div class="diff-key" style="color:var(--purple-light);">⚡ Зрозумілість</div>
+        <div class="diff-val">Провести студента через customer journey з вау-враженнями на кожному етапі від першого дотику.</div>
+        <div class="diff-level"><div class="diff-dot active"></div><div class="diff-dot active"></div><div class="diff-dot"></div></div>
+      </div>
+      <div class="diff-row" style="border:1px solid rgba(123,108,246,0.4);background:rgba(123,108,246,0.06);">
+        <div class="diff-key" style="color:var(--purple-light);">⚡ Контекстність</div>
+        <div class="diff-val">Кожен 2-й респондент говорив про цю потребу. Оновлення програми та контенту під реальні сценарії студентів.</div>
+        <div class="diff-level"><div class="diff-dot active"></div><div class="diff-dot"></div><div class="diff-dot"></div></div>
+      </div>
+      <div class="diff-row" style="border:1px solid rgba(123,108,246,0.4);background:rgba(123,108,246,0.06);">
+        <div class="diff-key" style="color:var(--purple-light);">⚡ Запам'ятовуваність</div>
+        <div class="diff-val">Дизайн-система та ключові меседжі — стати top of mind у голові студента, коли виникає потреба в іспанській.</div>
+        <div class="diff-level"><div class="diff-dot active"></div><div class="diff-dot"></div><div class="diff-dot"></div></div>
+      </div>
+    </div>
+
+    <div class="g2" style="margin-top:12px;">
+      <div class="card card-g">
+        <div class="card-top" style="background:var(--green);"></div>
+        <h3>✅ Як посилити сильні сторони</h3>
+        <ul>
+          <li>Закріпити людяність: єдиний тон комунікації менеджерів</li>
+          <li>Перетворити викладачів на амбасадорів: Reels з фрагментами Speaking</li>
+          <li>Упакувати соціальний доказ: кейси «до/після», цифри прогресу</li>
+          <li>Показати платформу як УТП: 10–15 сек демо, що всередині</li>
+        </ul>
+      </div>
+      <div class="card card-p">
+        <div class="card-top" style="background:var(--purple);"></div>
+        <h3>⚡ Як реалізувати можливості</h3>
+        <ul>
+          <li>Позиціонувати не «вчимо іспанську», а «говориш у реальних ситуаціях»</li>
+          <li>5 треків за мотиваціями: переїзд / робота / університет / подорожі / для себе</li>
+          <li>Реферальна система: win-win, прогнозований потік студентів</li>
+          <li>Speaking-клуби + чати + живі сценарії = ком'юніті</li>
+          <li>CRM + автовідповіді на часті питання = сервісна автоматизація</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="insight">
+      <div class="insight-lbl">До зустрічі в Частині 2</div>
+      <p>Перша частина зафіксувала аналіз середовища, конкурентів, аудиторії та точки диференціації. Друга частина містить стратегію комунікації, бренд-платформу, рубрикатор, TOV та план імплементації на 2026.</p>
+    </div>
+  </section>
+
+  <div style="height:64px;"></div>
+</div>
+
+<!-- ══════════ ЧАСТИНА 2 — СТРАТЕГІЯ ══════════ -->
+<div class="block-divider" style="margin-top:0;">
+  <span style="font-size:10px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:rgba(46,204,122,0.8);">Частина II</span>
+  <strong>СТРАТЕГІЯ 2026</strong>
+</div>
+
+<div class="container">
+
+  <!-- NAV UPDATE -->
+  <div style="margin-top:40px;display:flex;flex-wrap:wrap;gap:8px;">
+    <a href="#positioning" style="display:inline-flex;align-items:center;gap:5px;padding:8px 14px;background:var(--card);border:1px solid var(--border);border-radius:100px;font-size:10.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;color:var(--gray-dim);">🧭 Позиціонування</a>
+    <a href="#brand-platform" style="display:inline-flex;align-items:center;gap:5px;padding:8px 14px;background:var(--card);border:1px solid var(--border);border-radius:100px;font-size:10.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;color:var(--gray-dim);">🏛 Бренд-платформа</a>
+    <a href="#redpolicy" style="display:inline-flex;align-items:center;gap:5px;padding:8px 14px;background:var(--card);border:1px solid var(--border);border-radius:100px;font-size:10.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;color:var(--gray-dim);">✍️ Редполітика</a>
+    <a href="#channels" style="display:inline-flex;align-items:center;gap:5px;padding:8px 14px;background:var(--card);border:1px solid var(--border);border-radius:100px;font-size:10.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;color:var(--gray-dim);">📡 Канали</a>
+    <a href="#smmguide" style="display:inline-flex;align-items:center;gap:5px;padding:8px 14px;background:var(--card);border:1px solid var(--border);border-radius:100px;font-size:10.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;color:var(--gray-dim);">📲 SMM-Guide</a>
+    <a href="#collabs" style="display:inline-flex;align-items:center;gap:5px;padding:8px 14px;background:var(--card);border:1px solid var(--border);border-radius:100px;font-size:10.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;color:var(--gray-dim);">🤝 Співпраці</a>
+  </div>
+
+  <!-- POSITIONING -->
+  <section id="positioning">
+    <div class="section-header">
+      <div class="section-badge">Бренд-характер</div>
+      <div class="section-title">Позиціонування <em>TuProfe</em></div>
+    </div>
+
+    <div class="big-section" style="margin-bottom:14px;">
+      <h2>Школа іспанської для тих,<br>кому <em>результат важливіший</em> за ілюзію навчання.</h2>
+      <p style="font-size:13px;color:var(--gray);margin-top:14px;line-height:1.65;position:relative;">Стратегія "ми за все хороше і проти всього поганого" ніколи не буде виграшною. У кожному документі, уроці, повідомленні та пості має простежуватись наша індивідуальна родзинка.</p>
+    </div>
+
+    <div class="g3">
+      <div class="card card-p">
+        <div class="card-top" style="background:var(--purple);"></div>
+        <h3>🎭 Протагоніст</h3>
+        <p style="margin-bottom:12px;">Дорослий, емоційний, відкритий та педантичний. Для нього <strong>Професія — це ядро</strong>, а не просто інструмент.</p>
+        <div style="display:flex;flex-direction:column;gap:6px;font-size:11px;color:var(--gray);">
+          <div style="display:flex;justify-content:space-between;"><span style="color:var(--white);">Емоційний</span><span>◀──●──▶</span><span>Раціональний</span></div>
+          <div style="display:flex;justify-content:space-between;"><span style="color:var(--white);">Відкритий</span><span>◀──●──▶</span><span>Закритий</span></div>
+          <div style="display:flex;justify-content:space-between;"><span style="color:var(--white);">Компромісний</span><span>◀──●──▶</span><span>Безкомпром.</span></div>
+          <div style="display:flex;justify-content:space-between;"><span>Творчий безлад</span><span>◀──●──▶</span><span style="color:var(--white);">Педант</span></div>
+        </div>
+      </div>
+      <div class="card">
+        <h3>⚔️ Антагоністи бренду</h3>
+        <ul>
+          <li><strong>Рейчел Грін</strong> — діє з емоції, часто змінює курс. Антагоністично до нашої вимогливості та структури</li>
+          <li><strong>Бріджит Джонс</strong> — хаотична, не грається в статус, маскує вразливість. Ми — навпаки</li>
+          <li><strong>Майкл Сміт</strong> — ставить атмосферу вище дисципліни, розмиває межі ролей</li>
+        </ul>
+      </div>
+      <div class="card card-g">
+        <div class="card-top" style="background:var(--green);"></div>
+        <h3>🎯 RTB — Причини вірити</h3>
+        <ul>
+          <li>Власна платформа з авторськими матеріалами</li>
+          <li>Результативна комунікативна методика</li>
+          <li>Всі рівні від A1 до C1</li>
+          <li>Команда досвідчених викладачів</li>
+          <li>Міні-групи до 6 студентів</li>
+          <li>Blended Learning і перевернутий урок</li>
+          <li>Практичний курс A1 + програма згідно Інституту Сервантеса</li>
+          <li>Повна підтримка студента на шляху</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- BRAND PLATFORM -->
+  <section id="brand-platform">
+    <div class="section-header">
+      <div class="section-badge">Ідентичність бренду</div>
+      <div class="section-title">Бренд-<em>платформа</em></div>
+    </div>
+
+    <div class="g3">
+      <div class="card" style="background:rgba(46,204,122,0.07);border-color:rgba(46,204,122,0.25);">
+        <h3 style="color:var(--green);">🎯 Місія</h3>
+        <p style="font-size:14px;font-weight:700;color:var(--white);margin-bottom:10px;line-height:1.4;">Ми не розважаємо навчанням — ми щодня працюємо задля результату.</p>
+        <p>Ми, як ніхто, розуміємо: навчання — це складний процес, для якого потрібно багато концентрації, витримки та часу. Кожна обіцянка «легкого шляху» — звучить для нас як обман.</p>
+      </div>
+      <div class="card" style="background:rgba(123,108,246,0.07);border-color:rgba(123,108,246,0.25);">
+        <h3 style="color:var(--purple-light);">🔭 Візія</h3>
+        <p style="font-size:14px;font-weight:700;color:var(--white);margin-bottom:10px;line-height:1.4;">Створити та плекати нову освітню культуру.</p>
+        <p>Нова освітня культура — це зрілий погляд на вивчення мови, відмова від спрощень та пошуків легких шляхів. Ціль — зробити усвідомлений підхід масовим.</p>
+      </div>
+      <div class="card">
+        <h3>💎 Цінності</h3>
+        <ul>
+          <li><strong>Працювати, як українці — відпочивати, як іспанці.</strong> Будуємо систему з чисто українським підходом до досягнення</li>
+          <li><strong>Правила → Дисципліна → Система.</strong> Найвидатніші перемоги були досягнуті за наявності дисципліни, а потім таланту</li>
+          <li><strong>Постійний розвиток не створить інфляції знань.</strong> Ми вчимось разом зі студентами, щоб давати більше</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- REDPOLICY -->
+  <section id="redpolicy">
+    <div class="section-header">
+      <div class="section-badge">Стандарти комунікації</div>
+      <div class="section-title"><em>Редакційна</em> політика</div>
+    </div>
+
+    <div class="insight" style="margin-bottom:16px;">
+      <div class="insight-lbl">Для кого</div>
+      <p>Редполітика TuProfe — для усіх, хто комунікує від імені школи: SMM-команди, менеджерів, викладачів, методистів, копірайтерів і дизайнерів. Єдині правила у кожному каналі — від Instagram до діректу та навчальних матеріалів.</p>
+    </div>
+
+    <div class="g2">
+      <!-- ПРИВАТНА КОМУНІКАЦІЯ -->
+      <div>
+        <div style="font-size:10px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--green);margin-bottom:10px;">Приватна комунікація — Як працюємо з відмовами</div>
+        <div style="display:flex;flex-direction:column;gap:9px;">
+          <div class="com-scenario">
+            <div class="com-head"><div class="com-badge" style="background:rgba(123,108,246,.2);">💬</div>«Не цікаво»</div>
+            <div class="com-body">Реагуємо коротко й гідно: дякуємо за чесність, не тиснемо. Залишаємо можливість повернутись.<br><em style="color:var(--gray-dim);font-size:11px;">«Дякую, що сказали прямо. Якщо колись захочете реально вивчити іспанську під свою задачу — напишіть. Ми працюємо на результат.»</em></div>
+          </div>
+          <div class="com-scenario">
+            <div class="com-head"><div class="com-badge" style="background:rgba(123,108,246,.2);">🔄</div>«Обрали іншу школу»</div>
+            <div class="com-body">Без сарказму й пасивної агресії. Визнаємо вибір, бажаємо успіху, акуратно фіксуємо позицію TuProfe: у нас інша філософія й темп.<br><em style="color:var(--gray-dim);font-size:11px;">«Нехай у вас складеться. Якщо в процесі захочеться більше структури і чітких наступних кроків — повертаєтесь, підберемо формат.»</em></div>
+          </div>
+          <div class="com-scenario">
+            <div class="com-head"><div class="com-badge" style="background:rgba(255,107,74,.2);">💰</div>«Надто дороге»</div>
+            <div class="com-body">Не знецінюємо бюджет. Пояснюємо цінність через структуру пакету, даємо 2 альтернативи.<br><em style="color:var(--gray-dim);font-size:11px;">«Розумію. У нас ціна — про пакет: викладач + програма + платформа + контроль прогресу. Що важливіше: швидкість чи комфортний темп?»</em></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ПУБЛІЧНА КОМУНІКАЦІЯ -->
+      <div>
+        <div style="font-size:10px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--purple-light);margin-bottom:10px;">Публічна комунікація — Стандарти відповідей</div>
+        <div style="display:flex;flex-direction:column;gap:9px;">
+          <div class="com-scenario">
+            <div class="com-head"><div class="com-badge" style="background:rgba(46,204,122,.2);">😊</div>Позитивні коментарі</div>
+            <div class="com-body">Дякуємо за зворотну комунікацію. За потреби — додаємо одну «бунтарську» репліку про принципи школи (навичка, дисципліна, прогрес).</div>
+          </div>
+          <div class="com-scenario">
+            <div class="com-head"><div class="com-badge" style="background:rgba(255,180,0,.2);">⚠️</div>Конструктивний негатив</div>
+            <div class="com-body">У коментарі: 1–3 речення — факт/пояснення + пропозиція рішення. У діректі: збираємо дані і даємо конкретний варіант дії.</div>
+          </div>
+          <div class="com-scenario">
+            <div class="com-head"><div class="com-badge" style="background:rgba(255,80,80,.2);">🚨</div>Кризова ситуація</div>
+            <div class="com-body">Зупиняємо імпровізацію. Фіксуємо кейс, передаємо відповідальному. У коментарі: підтверджуємо, що бачимо звернення, і беремо в роботу. Переводимо в приватний канал.</div>
+          </div>
+          <div class="com-scenario">
+            <div class="com-head"><div class="com-badge" style="background:rgba(46,204,122,.2);">❤️</div>Згадки в постах та Stories</div>
+            <div class="com-body">Відповідаємо за контекстом, не за скриптом. Фіксуємо конкретику, за потреби — next step. Якщо згадка відповідає вайбу TuProfe — репостимо.<br><em style="color:var(--gray-dim);font-size:11px;">«Виглядає як чистий progreso: видно, що ти не вчиш, а вже тренуєш навичку.»</em></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- POST TEMPLATES -->
+    <div style="margin-top:20px;">
+      <div style="font-size:10px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--green);margin-bottom:12px;">Шпаргалка схем постів для соцмереж</div>
+      <div class="g3">
+        <div class="card card-p">
+          <div class="card-top" style="background:var(--purple);"></div>
+          <h3>AIDA</h3>
+          <p style="font-size:11px;color:var(--gray-dim);margin-bottom:9px;">Attention → Interest → Desire → Action</p>
+          <p><em style="color:var(--gray-dim);">«Іспанська: з 0 до А2 за 2 місяці 🎯 Звісно, це вигадка! Справжня іспанська починається не тоді, коли ставиш ✔️ біля пройденої теми...»</em></p>
+          <ul style="margin-top:8px;"><li>punto fijo — контрольна точка</li><li>error útil — корисна помилка</li><li>refuerzo — підсилення після уроку</li></ul>
+        </div>
+        <div class="card">
+          <h3>BAB</h3>
+          <p style="font-size:11px;color:var(--gray-dim);margin-bottom:9px;">Before → After → Bridge</p>
+          <p><em style="color:var(--gray-dim);">«Плутаєш ser і estar? Це не твоя слабка граматика. Це відсутність правила в голові, яке працює в реальних фразах.»</em></p>
+          <ul style="margin-top:8px;"><li>Показуємо проблему</li><li>Описуємо рішення</li><li>Місток між ними</li></ul>
+        </div>
+        <div class="card">
+          <h3>ACCA</h3>
+          <p style="font-size:11px;color:var(--gray-dim);margin-bottom:9px;">Attention → Compression → Conviction → Action</p>
+          <p><em style="color:var(--gray-dim);">«Іспанська паелья є. Іспанський тапас є. А от іспанської з підручника на вулицях Іспанії — немає.»</em></p>
+        </div>
+        <div class="card">
+          <h3>ODC</h3>
+          <p style="font-size:11px;color:var(--gray-dim);margin-bottom:9px;">Offer → Deadline → Call to Action</p>
+          <p><em style="color:var(--gray-dim);">«¿Listo para hablar? 🎧 Робимо 15-хвилинний speaking-check... Місць: 6. Напиши "speaking" і ми надішлемо лінк.»</em></p>
+        </div>
+        <div class="card card-g">
+          <div class="card-top" style="background:var(--green);"></div>
+          <h3>PMHS</h3>
+          <p style="font-size:11px;color:var(--gray-dim);margin-bottom:9px;">Pain → More Pain → Hope → Solution</p>
+          <p><em style="color:var(--gray-dim);">«Маєш досвід вивчення іспанської, а в реальній розмові все одно зависаєш? Бо навичка говоріння не натринована...»</em></p>
+          <ul style="margin-top:8px;"><li>Підсилюємо біль</li><li>Даємо надію</li><li>Пропонуємо рішення</li></ul>
+        </div>
+        <div class="card" style="background:rgba(46,204,122,0.05);">
+          <h3>Ключові фрази TuProfe</h3>
+          <ul>
+            <li><strong>punto fijo</strong> — контрольна точка прогресу</li>
+            <li><strong>error útil</strong> — корисна помилка</li>
+            <li><strong>refuerzo</strong> — підсилення після уроку</li>
+            <li><strong>hablo</strong> — кодове слово у воронці</li>
+            <li><strong>progreso</strong> — прогрес студента</li>
+            <li><strong>Viaje en español: 0% cargado</strong> — початок шляху</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CHANNELS -->
+  <section id="channels">
+    <div class="section-header">
+      <div class="section-badge">Комунікаційна екосистема</div>
+      <div class="section-title">Канали <em>комунікації</em></div>
+    </div>
+
+    <div class="g2" style="margin-bottom:16px;">
+      <div class="card card-g">
+        <div class="card-top" style="background:var(--green);"></div>
+        <h3>Як комунікуємо про себе</h3>
+        <p>TuProfe — школа іспанської мови для тих, хто хоче опанувати мову на 100%. Результат означає:</p>
+        <ul>
+          <li>Студент присутній думками та тілом</li>
+          <li>Знання переходять у навичку, а не залишаються в теорії</li>
+          <li>Мова вивчається системно і закріплюється тестуваннями</li>
+          <li>Школа цінує якість більше, ніж ілюзію легкості</li>
+          <li>Прогрес виникає там, де є методика, практика, повторення і відповідальність</li>
+        </ul>
+      </div>
+      <div class="card card-p">
+        <div class="card-top" style="background:var(--purple);"></div>
+        <h3>Як комунікуємо про платформу</h3>
+        <p><strong>Для студента:</strong> середовище, де можна закріпити, розкласти по поличках і допрацювати самостійно. База знань, вправи, матеріали для доведення навичок до автоматизму.</p>
+        <p style="margin-top:8px;"><strong>Для викладача:</strong> методична опора, що дає стабільну системну базу. Не починати щоразу з нуля — будувати уроки на вже продуманому фундаменті.</p>
+        <ul style="margin-top:8px;">
+          <li>❌ «На платформі є все, що потрібно»</li>
+          <li>❌ «Платформа замінює повторення з викладачем»</li>
+          <li>❌ «Платформа — це просто домашка»</li>
+          <li>✅ Платформа + урок = система навчання</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- CHANNELS TABLE -->
+    <div style="background:var(--card);border:1px solid var(--border);border-radius:16px;overflow:hidden;margin-bottom:16px;">
+      <div style="padding:14px 20px;border-bottom:1px solid var(--border);font-family:'Inter',sans-serif;font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--gray-dim);display:grid;grid-template-columns:160px 1fr 200px;">
+        <span>Канал</span><span>Для чого</span><span>Тип комунікації</span>
+      </div>
+      <div style="display:flex;flex-direction:column;">
+        <div style="display:grid;grid-template-columns:160px 1fr 200px;gap:12px;padding:12px 20px;border-bottom:1px solid var(--border);align-items:start;">
+          <div style="font-size:12px;font-weight:700;color:var(--white);">📸 Instagram</div>
+          <div style="font-size:11.5px;color:var(--gray);">Перше знайомство, імідж, залучення — анонси, набори, команда, відгуки</div>
+          <div style="font-size:11px;color:var(--purple-light);">Зовнішня / внутрішня</div>
+        </div>
+        <div style="display:grid;grid-template-columns:160px 1fr 200px;gap:12px;padding:12px 20px;border-bottom:1px solid var(--border);align-items:start;">
+          <div style="font-size:12px;font-weight:700;color:var(--white);">🌐 Сайт</div>
+          <div style="font-size:11.5px;color:var(--gray);">Основна точка інформації та вибору — програми, формати, ціни, FAQ, запис</div>
+          <div style="font-size:11px;color:var(--purple-light);">Зовнішня / конверсійна</div>
+        </div>
+        <div style="display:grid;grid-template-columns:160px 1fr 200px;gap:12px;padding:12px 20px;border-bottom:1px solid var(--border);align-items:start;">
+          <div style="font-size:12px;font-weight:700;color:var(--white);">✉️ Direct IG</div>
+          <div style="font-size:11.5px;color:var(--gray);">Швидкий перший контакт — відповіді, запис на Bienvenido-урок, уточнення</div>
+          <div style="font-size:11px;color:var(--purple-light);">Зовнішня / сервісна</div>
+        </div>
+        <div style="display:grid;grid-template-columns:160px 1fr 200px;gap:12px;padding:12px 20px;border-bottom:1px solid var(--border);align-items:start;">
+          <div style="font-size:12px;font-weight:700;color:var(--white);">🧵 Telegram-канал</div>
+          <div style="font-size:11.5px;color:var(--gray);">Утримання уваги — анонси, корисні слова, нові клуби, фільми місяця</div>
+          <div style="font-size:11px;color:var(--purple-light);">Внутрішня / напівпублічна</div>
+        </div>
+        <div style="display:grid;grid-template-columns:160px 1fr 200px;gap:12px;padding:12px 20px;border-bottom:1px solid var(--border);align-items:start;">
+          <div style="font-size:12px;font-weight:700;color:var(--white);">💬 Telegram-чат</div>
+          <div style="font-size:11.5px;color:var(--gray);">Жива спільнота — обговорення, питання, нагадування, неформальна комунікація</div>
+          <div style="font-size:11px;color:var(--purple-light);">Внутрішня</div>
+        </div>
+        <div style="display:grid;grid-template-columns:160px 1fr 200px;gap:12px;padding:12px 20px;border-bottom:1px solid var(--border);align-items:start;">
+          <div style="font-size:12px;font-weight:700;color:var(--white);">📹 Zoom</div>
+          <div style="font-size:11.5px;color:var(--gray);">Основний канал навчання — уроки, speaking clubs, Cine y Charla, Bienvenido-зустрічі</div>
+          <div style="font-size:11px;color:var(--green);">Навчальна</div>
+        </div>
+        <div style="display:grid;grid-template-columns:160px 1fr 200px;gap:12px;padding:12px 20px;border-bottom:1px solid var(--border);align-items:start;">
+          <div style="font-size:12px;font-weight:700;color:var(--white);">🎬 Speaking clubs / Cine y Charla</div>
+          <div style="font-size:11.5px;color:var(--gray);">Додаткове залучення та ком'юніті — практика, знайомства, культурні формати</div>
+          <div style="font-size:11px;color:var(--green);">Ком'юніті / навчальна</div>
+        </div>
+        <div style="display:grid;grid-template-columns:160px 1fr 200px;gap:12px;padding:12px 20px;align-items:start;">
+          <div style="font-size:12px;font-weight:700;color:var(--white);">🎁 Мерч / стікери / шпалери</div>
+          <div style="font-size:11.5px;color:var(--gray);">Підтримка бренду щодня — шопери, стікери, шпалери, PDF-подарунки</div>
+          <div style="font-size:11px;color:var(--purple-light);">Емоційна / брендова</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- FORMATS -->
+    <div class="g3">
+      <div class="card card-g">
+        <div class="card-top" style="background:var(--green);"></div>
+        <h3>🎬 Cine y Charla</h3>
+        <p>Формат speaking club: студенти дивляться фільм, потім обговорюють іспанською. Два сценарії: студенти обирають фільм (голосування) або школа підбирає під тему місяця.</p>
+        <ul style="margin-top:8px;"><li>Добірка нових слів після перегляду</li><li>Цікаві цитати з фільму</li><li>Завдання додому</li></ul>
+      </div>
+      <div class="card card-p">
+        <div class="card-top" style="background:var(--purple);"></div>
+        <h3>🎁 PDF зі собою після пробного</h3>
+        <p>Digital-матеріал, який студент отримує після першого знайомства зі школою.</p>
+        <ul style="margin-top:8px;">
+          <li>Як виглядає реальний прогрес у мові</li>
+          <li>25 слів іспанською, що звучать особливо красиво</li>
+          <li>10 серіалів, після яких хочеться говорити іспанською</li>
+          <li>Міні-гайд для тих, хто боїться говорити</li>
+          <li>Cultural starter pack про Іспанію</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>🏆 Мерч для найстаранніших</h3>
+        <p>Спосіб відзначити тих, хто викладається на 100%.</p>
+        <div style="display:flex;flex-direction:column;gap:8px;margin-top:10px;">
+          <div style="padding:10px;background:rgba(46,204,122,0.08);border-radius:9px;border:1px solid rgba(46,204,122,0.2);">
+            <div style="font-size:10px;font-weight:700;color:var(--green);margin-bottom:4px;">6 МІСЯЦІВ БЕЗ ПРОГУЛІВ</div>
+            <p style="font-size:11px;color:var(--gray);">Стікерпак + Digital-бонус</p>
+          </div>
+          <div style="padding:10px;background:rgba(123,108,246,0.08);border-radius:9px;border:1px solid rgba(123,108,246,0.2);">
+            <div style="font-size:10px;font-weight:700;color:var(--purple-light);margin-bottom:4px;">РІЧНИЦЯ НАВЧАННЯ</div>
+            <p style="font-size:11px;color:var(--gray);">Шопер + блокнот + Digital-бонус</p>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <h3>📊 Квартальний фідбек</h3>
+        <p>Короткий підсумок прогресу за останні 3 місяці. Готує методист або викладач.</p>
+        <ul style="margin-top:8px;">
+          <li>Короткий підсумок за період</li>
+          <li>Що студенту вже добре вдається</li>
+          <li>Де є труднощі і на що звернути увагу</li>
+          <li>Коротка рекомендація від викладача</li>
+          <li>Підтримувальний висновок</li>
+        </ul>
+      </div>
+      <div class="card card-p">
+        <div class="card-top" style="background:var(--purple);"></div>
+        <h3>📋 Картки викладачів</h3>
+        <p>Зручний інструмент знайомства студента з командою ще до старту навчання.</p>
+        <ul style="margin-top:8px;"><li>Фото/відео картка в єдиній стилістиці</li><li>TOP-PROFE — суперсила викладача</li><li>Освіта, досвід, рівні, зацікавлення</li><li>Зменшує бар'єр перед першим уроком</li></ul>
+      </div>
+      <div class="card">
+        <h3>🤝 Bienvenido-дзвінок</h3>
+        <p>Новий формат першого контакту. 15-хвилинна вступна зустріч з методистом замість «сліпого» пробного уроку.</p>
+        <ul style="margin-top:8px;"><li>Визначення поточного рівня студента</li><li>З'ясування запиту, цілей, мотивації</li><li>Бажаний формат навчання</li><li>Підбір правильного викладача</li></ul>
+      </div>
+    </div>
+
+    <!-- PROGRESS BAR -->
+    <div class="card" style="margin-top:14px;">
+      <h3>📈 Progress Bar — Геймifikація шляху студента</h3>
+      <p style="margin-top:8px;font-size:12.5px;color:var(--gray);">Ми ведемо студента по зрозумілому маршруту. Progress bar гейміфікує процес і дає можливість озирнутись назад та побачити скільки ще залишилось.</p>
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-top:14px;">
+        <div style="padding:14px;background:rgba(46,204,122,0.07);border-radius:12px;border:1px solid rgba(46,204,122,0.2);">
+          <div style="font-family:'Inter',monospace;font-size:22px;font-weight:900;color:var(--green);margin-bottom:5px;">0%</div>
+          <div style="font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--green);margin-bottom:7px;">Первинна консультація</div>
+          <p style="font-size:11.5px;color:var(--gray);">Viaje en español: 0% cargado. Показуємо де студент зараз, який маршрут попереду і з чого складатиметься прогрес.</p>
+        </div>
+        <div style="padding:14px;background:rgba(123,108,246,0.07);border-radius:12px;border:1px solid rgba(123,108,246,0.2);">
+          <div style="font-family:'Inter',monospace;font-size:22px;font-weight:900;color:var(--purple-light);margin-bottom:5px;">56%</div>
+          <div style="font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--purple-light);margin-bottom:7px;">Навчання</div>
+          <p style="font-size:11.5px;color:var(--gray);">Tu progreso: en proceso. Прогрес формується за рахунок відвідування занять, домашніх завдань, роботи на платформі.</p>
+        </div>
+        <div style="padding:14px;background:rgba(46,204,122,0.07);border-radius:12px;border:1px solid rgba(46,204,122,0.2);">
+          <div style="font-family:'Inter',monospace;font-size:22px;font-weight:900;color:var(--green);margin-bottom:5px;">99%</div>
+          <div style="font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--green);margin-bottom:7px;">Завершення</div>
+          <p style="font-size:11.5px;color:var(--gray);">Nivel completado: 99% cargado. Який шлях пройдено, який результат, наступні кроки і цілі.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ВНУТРІШНІ КАНАЛИ -->
+    <div style="margin-top:20px;">
+      <div style="font-size:10px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--gray-dim);margin-bottom:10px;">Внутрішні канали — Для команди</div>
+      <div class="g3">
+        <div class="card"><h3>🖥 Zoom-фони</h3><p>Брендовані фони для уніфікації уроків та інтеграції айдентики в навчальний процес. Кілька варіантів під різні формати занять і стиль викладача.</p><a href="https://drive.google.com/drive/u/1/folders/1t955l-SZIabtQrIpCgUxqABN3rRBJ8BC" target="_blank" class="source-link">Фони для Zoom</a></div>
+        <div class="card"><h3>🏷 Стікерпак</h3><p>Бренд-інструмент для онлайн і офлайн. Оживляє комунікацію в чатах, соцмережах, спільнотах. Для welcome pack та друкованих матеріалів.</p><a href="https://drive.google.com/drive/u/1/folders/1CMnXnxCrPn4rPs0vnqiwpL6_FSdJviKM" target="_blank" class="source-link">Діджитал стікери</a></div>
+        <div class="card"><h3>🖼 Шпалери для носіїв</h3><p>Для телефону, планшета та ПК. Школа природно стає частиною навчального середовища студентів і викладачів щодня.</p><a href="https://drive.google.com/drive/u/1/folders/1yYS6QQ5YbbfKeZMBzg3WMK4g8JRVvc8p" target="_blank" class="source-link">Шпалери</a></div>
+        <div class="card"><h3>💬 Charla Club для викладачів</h3><p>Внутрішній speaking club. Підтримує мовний рівень команди, уніфікує якість, обмін підходами. Тестування нових форматів і тем для уроків.</p></div>
+        <div class="card"><h3>📐 Шаблони для уроків</h3><p>Спільна візуальна логіка для всіх викладачів. Студент не відчуває різниці при переході між викладачами. Спрощує підготовку і знижує навантаження.</p></div>
+        <div class="card"><h3>📋 Bienvenido для нових викладачів</h3><p>Welcome-презентація при вході в команду. Хто такі TuProfe, методика, досвід студента, стандарти, платформа, внутрішні правила.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SMM GUIDE -->
+  <section id="smmguide">
+    <div class="section-header">
+      <div class="section-badge">Контент-стратегія</div>
+      <div class="section-title"><em>SMM</em>-Guide 2026</div>
+    </div>
+
+    <!-- CHANNELS MIX -->
+    <div class="g3" style="margin-bottom:16px;">
+      <div class="card card-g">
+        <div class="card-top" style="background:var(--green);"></div>
+        <h3>Paid Media</h3>
+        <ul><li>META — іміджеве промо, таргет</li><li>Google Display — контекстна, банерна, YouTube</li><li>Streaming Services — навчальні проєкти</li></ul>
+      </div>
+      <div class="card card-p">
+        <div class="card-top" style="background:var(--purple);"></div>
+        <h3>Owned Media</h3>
+        <ul><li>META — контент-маркетинг, ком'юніті</li><li>YouTube + LinkedIn + Threads</li><li>Telegram — канал, чат-бот, розсилки</li><li>Блог на сайті — лонгформи, гіди</li></ul>
+      </div>
+      <div class="card">
+        <h3>Collaborations</h3>
+        <ul><li>Бренди — спільні продукти, розіграші, кампанії</li><li>Інфлюенсери — платна інтеграція, амбасадорство</li><li>UGC — бартерні послуги, відгуки</li><li>Локальні події — присутність, майстер-класи</li></ul>
+      </div>
+    </div>
+
+    <!-- META STRATEGY -->
+    <div class="card" style="margin-bottom:14px;">
+      <h3>📱 META — Цілі SMM-комунікації</h3>
+      <div class="g3" style="margin-top:12px;">
+        <div><div style="font-size:9.5px;font-weight:700;color:var(--purple);letter-spacing:.1em;text-transform:uppercase;margin-bottom:5px;">/1 Позиція</div><p style="font-size:11.5px;color:var(--gray);">Зафіксувати TuProfe як школу для тих, кому потрібен результат, а не просто приємний процес</p></div>
+        <div><div style="font-size:9.5px;font-weight:700;color:var(--purple);letter-spacing:.1em;text-transform:uppercase;margin-bottom:5px;">/2 Механіка</div><p style="font-size:11.5px;color:var(--gray);">Пояснити, як саме ми даємо результат: структура навчання, критерії, контрольні точки, логіка платформи</p></div>
+        <div><div style="font-size:9.5px;font-weight:700;color:var(--purple);letter-spacing:.1em;text-transform:uppercase;margin-bottom:5px;">/3 Довіра</div><p style="font-size:11.5px;color:var(--gray);">Побудувати довіру через докази: прогрес у цифрах і кейсах, відгуки, фрагменти уроків</p></div>
+        <div><div style="font-size:9.5px;font-weight:700;color:var(--purple);letter-spacing:.1em;text-transform:uppercase;margin-bottom:5px;">/4 Конверсія</div><p style="font-size:11.5px;color:var(--gray);">Підвищити конверсію в пробне заняття: вести людину від зацікавлення до ліда</p></div>
+        <div><div style="font-size:9.5px;font-weight:700;color:var(--purple);letter-spacing:.1em;text-transform:uppercase;margin-bottom:5px;">/5 Відсів</div><p style="font-size:11.5px;color:var(--gray);">Відсікти не нашу аудиторію: заперечувати швидкі обіцянки і формувати правильні очікування</p></div>
+        <div><div style="font-size:9.5px;font-weight:700;color:var(--purple);letter-spacing:.1em;text-transform:uppercase;margin-bottom:5px;">/6 Опора</div><p style="font-size:11.5px;color:var(--gray);">Показати, що навчання будується під ціль студента з прозорим маршрутом і дисципліною</p></div>
+      </div>
+    </div>
+
+    <!-- CONTENT MIX -->
+    <div class="card" style="margin-bottom:14px;">
+      <h3>🎨 Контент-мікс META</h3>
+      <div style="margin-top:12px;display:flex;flex-direction:column;gap:8px;">
+        <div><div style="display:flex;justify-content:space-between;font-size:11px;color:var(--gray);margin-bottom:4px;"><span><strong style="color:var(--white);">40% — Тренуємось і фіксуємо прогрес</strong></span><span style="color:var(--green);">40%</span></div><div style="height:6px;border-radius:100px;background:var(--border);overflow:hidden;"><div style="width:40%;height:100%;background:var(--green);border-radius:100px;"></div></div><p style="font-size:11px;color:var(--gray-dim);margin-top:4px;">error útil, ключ-фрази, міні-тести, вправи на швидкість</p></div>
+        <div><div style="display:flex;justify-content:space-between;font-size:11px;color:var(--gray);margin-bottom:4px;"><span><strong style="color:var(--white);">25% — Пояснюємо, як вчимо</strong></span><span style="color:var(--purple-light);">25%</span></div><div style="height:6px;border-radius:100px;background:var(--border);overflow:hidden;"><div style="width:25%;height:100%;background:var(--purple);border-radius:100px;"></div></div><p style="font-size:11px;color:var(--gray-dim);margin-top:4px;">логіка програми, структура уроків, навіщо правила, механіки</p></div>
+        <div><div style="display:flex;justify-content:space-between;font-size:11px;color:var(--gray);margin-bottom:4px;"><span><strong style="color:var(--white);">20% — Показуємо результати</strong></span><span style="color:var(--purple-light);">20%</span></div><div style="height:6px;border-radius:100px;background:var(--border);overflow:hidden;"><div style="width:20%;height:100%;background:var(--purple-light);border-radius:100px;"></div></div><p style="font-size:11px;color:var(--gray-dim);margin-top:4px;">кейси студентів, відгуки, фрагменти уроків, цифри прогресу</p></div>
+        <div><div style="display:flex;justify-content:space-between;font-size:11px;color:var(--gray);margin-bottom:4px;"><span><strong style="color:var(--white);">15% — Ламаємо популярні міфи ринку</strong></span><span style="color:rgba(255,107,74,.8);">15%</span></div><div style="height:6px;border-radius:100px;background:var(--border);overflow:hidden;"><div style="width:15%;height:100%;background:var(--coral, #FF6B4A);border-radius:100px;"></div></div><p style="font-size:11px;color:var(--gray-dim);margin-top:4px;">швидкі рівні, мотивація замість системи, секретні методики</p></div>
+      </div>
+    </div>
+
+    <!-- META REGULARITY -->
+    <div class="g3" style="margin-bottom:16px;">
+      <div class="card" style="text-align:center;padding:28px;">
+        <div style="font-size:36px;font-weight:900;color:var(--purple);font-family:'Inter',sans-serif;">1–2</div>
+        <div style="font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--gray-dim);margin-top:4px;">Пости/тиждень</div>
+        <div style="font-size:11px;color:var(--gray);margin-top:6px;">Instagram</div>
+      </div>
+      <div class="card" style="text-align:center;padding:28px;">
+        <div style="font-size:36px;font-weight:900;color:var(--green);font-family:'Inter',sans-serif;">1–2</div>
+        <div style="font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--gray-dim);margin-top:4px;">Reels/тиждень</div>
+        <div style="font-size:11px;color:var(--gray);margin-top:6px;">+ 2–4 Stories/день</div>
+      </div>
+      <div class="card" style="text-align:center;padding:28px;">
+        <div style="font-size:36px;font-weight:900;color:var(--purple-light);font-family:'Inter',sans-serif;">1–2</div>
+        <div style="font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--gray-dim);margin-top:4px;">YouTube/місяць</div>
+        <div style="font-size:11px;color:var(--gray);margin-top:6px;">+ 6 Shorts</div>
+      </div>
+    </div>
+
+    <!-- MЕГАРУБРИКИ -->
+    <div style="font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--gray-dim);margin-bottom:10px;">Мегарубрики Instagram</div>
+    <div class="g3" style="margin-bottom:16px;">
+      <div class="card card-p">
+        <div class="card-top" style="background:var(--purple);"></div>
+        <h3>#MeetTuProfe</h3>
+        <p style="margin-bottom:10px;">Сформувати перше уявлення про школу з системою та вимірюваним прогресом.</p>
+        <ul>
+          <li><strong>#TuProfeOrigin</strong> — шлях школи</li>
+          <li><strong>#TuProfeProof</strong> — чому обирають нас</li>
+          <li><strong>#TuProfeTeam</strong> — обличчя команди</li>
+          <li><strong>#TuProfeSale</strong> — набори, формати, CTA</li>
+          <li><strong>#TuProfeCases</strong> — кейси студентів</li>
+          <li><strong>#TuProfeImpact</strong> — соціальна відповідальність</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>#ObjetivoTuProfe</h3>
+        <p style="margin-bottom:10px;">Адаптивність навчання під різні запити студентів. У кожного є ціль — ми допомагаємо досягти.</p>
+        <ul>
+          <li><strong>#VidaEnEspañol</strong> — еміграція, побут, інтеграція</li>
+          <li><strong>#TrabajoEnEspañol</strong> — кар'єра, бізнес-лексика</li>
+          <li><strong>#EstudioEnEspañol</strong> — іспити, DELE, вступ</li>
+          <li><strong>#NiñosEnEspañol</strong> — батьки і діти</li>
+          <li><strong>#LocalEnEspañol</strong> — подорожі, фрази для мандрівників</li>
+        </ul>
+      </div>
+      <div class="card card-g">
+        <div class="card-top" style="background:var(--green);"></div>
+        <h3>#ContraTuProfe</h3>
+        <p style="margin-bottom:10px;">TuProfe вмикає бунтаря: що працює, що зливає час і чому. Чесні діагнози й рішення.</p>
+        <ul>
+          <li><strong>#RitualNoResultado</strong> — навчальні ритуали, що не дають навички</li>
+          <li><strong>#VerdadIncomoda</strong> — чесні розбори де студенти застрягають</li>
+          <li><strong>#StopHaciendoEsto</strong> — що перестати робити</li>
+          <li><strong>#LocalMode</strong> — слова, що видають іноземця</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- ВОРОНКИ -->
+    <div style="font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--gray-dim);margin-bottom:10px;">Воронки залучення в Instagram</div>
+    <div class="g3" style="margin-bottom:16px;">
+      <div class="card">
+        <h3>💬 Марафон в Direct</h3>
+        <p>5–7 днів. Щодня 1 повідомлення від бота з завданням на 3–7 хв. Раз на 2 дні punto fijo.</p>
+        <ul style="margin-top:9px;"><li>Ключ-фраза дня з контекстом</li><li>error útil + refuerzo</li><li>Кодове слово: <strong style="color:var(--green);">punto</strong> або <strong style="color:var(--green);">error</strong></li><li>Фінал: підбір формату під ціль</li></ul>
+      </div>
+      <div class="card card-p">
+        <div class="card-top" style="background:var(--purple);"></div>
+        <h3>📝 Тестування в Direct</h3>
+        <p>У Stories пропонуємо міні-тест у direct. Бот віддає тест автоматично. Ціль: надати швидку перевагу, закрити продаж.</p>
+        <ul style="margin-top:9px;"><li>Визначення рівня іспанської</li><li>Знижка/бонус протягом 24 годин</li><li>Запрошення на безкоштовну консультацію</li></ul>
+      </div>
+      <div class="card">
+        <h3>📚 Гайди та чеклісти</h3>
+        <p>Безкоштовний digital-матеріал через кодове слово в direct. Тизер проблеми в пості/Stories → кодове слово → гайд + 2 питання → пропозиція.</p>
+        <ul style="margin-top:9px;"><li>1 сторінка чек-листа</li><li>5–7 ключ-фраз під тему</li><li>1 refuerzo на 10 хв</li></ul>
+      </div>
+    </div>
+
+    <!-- CALENDAR -->
+    <div class="card">
+      <h3>📅 Контент-календар подій</h3>
+      <div style="display:flex;flex-direction:column;gap:0;margin-top:12px;border-radius:10px;overflow:hidden;border:1px solid var(--border);">
+        <div style="display:grid;grid-template-columns:200px 1fr 160px;font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gray-dim);padding:9px 14px;border-bottom:1px solid var(--border);">
+          <span>Подія</span><span>Наші дії</span><span>Дата</span>
+        </div>
+        <div style="display:grid;grid-template-columns:200px 1fr 160px;padding:9px 14px;border-bottom:1px solid var(--border);font-size:11.5px;"><span style="color:var(--white);">Новий рік</span><span style="color:var(--gray);">Stories + пост [можлива кампанія]</span><span style="color:var(--gray-dim);">1 січня</span></div>
+        <div style="display:grid;grid-template-columns:200px 1fr 160px;padding:9px 14px;border-bottom:1px solid var(--border);font-size:11.5px;"><span style="color:var(--white);">День іспанської мови</span><span style="color:var(--gray);">Stories + пост [кампанія]</span><span style="color:var(--green);">23 квітня</span></div>
+        <div style="display:grid;grid-template-columns:200px 1fr 160px;padding:9px 14px;border-bottom:1px solid var(--border);font-size:11.5px;"><span style="color:var(--white);">Nit de San Juan</span><span style="color:var(--gray);">Фрази для пляжу, правила, лексика</span><span style="color:var(--gray-dim);">23–24 червня</span></div>
+        <div style="display:grid;grid-template-columns:200px 1fr 160px;padding:9px 14px;border-bottom:1px solid var(--border);font-size:11.5px;"><span style="color:var(--white);">La Tomatina</span><span style="color:var(--gray);">Сторіс: репліки натовпу, жарти, сленг</span><span style="color:var(--gray-dim);">Остання ср. серпня</span></div>
+        <div style="display:grid;grid-template-columns:200px 1fr 160px;padding:9px 14px;border-bottom:1px solid var(--border);font-size:11.5px;"><span style="color:var(--green);">День народження школи</span><span style="color:var(--gray);">Stories + пост [можлива кампанія]</span><span style="color:var(--green);">1 жовтня</span></div>
+        <div style="display:grid;grid-template-columns:200px 1fr 160px;padding:9px 14px;border-bottom:1px solid var(--border);font-size:11.5px;"><span style="color:var(--white);">Halloween</span><span style="color:var(--gray);">Stories + пост</span><span style="color:var(--gray-dim);">31 жовтня</span></div>
+        <div style="display:grid;grid-template-columns:200px 1fr 160px;padding:9px 14px;font-size:11.5px;"><span style="color:rgba(255,80,80,.8);">24 лютого</span><span style="color:var(--gray);">Stories підтримки — не розважальний контент</span><span style="color:rgba(255,80,80,.7);">Скорбота</span></div>
+      </div>
+    </div>
+
+    <!-- TELEGRAM -->
+    <div class="card" style="margin-top:14px;">
+      <h3>🧵 Telegram-канал — Регулярність і рубрики</h3>
+      <div class="g3" style="margin-top:12px;">
+        <div style="text-align:center;padding:16px;background:var(--card);border-radius:10px;border:1px solid var(--border);"><div style="font-size:26px;font-weight:900;color:var(--purple);">2</div><div style="font-size:10px;color:var(--gray-dim);text-transform:uppercase;letter-spacing:.08em;">пости/тиждень</div></div>
+        <div style="text-align:center;padding:16px;background:var(--card);border-radius:10px;border:1px solid var(--border);"><div style="font-size:26px;font-weight:900;color:var(--green);">1–2</div><div style="font-size:10px;color:var(--gray-dim);text-transform:uppercase;letter-spacing:.08em;">опитування/тиждень</div></div>
+        <div style="text-align:center;padding:16px;background:var(--card);border-radius:10px;border:1px solid var(--border);"><div style="font-size:26px;font-weight:900;color:var(--purple-light);">1</div><div style="font-size:10px;color:var(--gray-dim);text-transform:uppercase;letter-spacing:.08em;">кружечок/тиждень</div></div>
+      </div>
+      <div class="g3" style="margin-top:12px;">
+        <div><div style="font-size:10px;font-weight:700;color:var(--green);margin-bottom:6px;">#InfoTuProfe</div><ul style="font-size:11px;"><li>#TuProfeNews — новини і події</li><li>#TuProfeDigest — дайджест місяця</li></ul></div>
+        <div><div style="font-size:10px;font-weight:700;color:var(--purple-light);margin-bottom:6px;">#EspañaReal</div><ul style="font-size:11px;"><li>#AcentoRadar — акценти і темп</li><li>#LocalNoTurista — поведінка без туристичного вайбу</li><li>#ErrorÚtil — корисні помилки</li><li>#Pulido — шліфовка вимови</li><li>#Plantilla — шаблони фраз</li></ul></div>
+        <div><div style="font-size:10px;font-weight:700;color:var(--gray-dim);margin-bottom:6px;">#SkillLab</div><ul style="font-size:11px;"><li>#MiniQuiz — короткі тести-опитування</li><li>#ObjetivoEnEspañol — закриваємо потреби сегментів</li><li>#TuProfePath — маршрут студента</li><li>#PreguntaDelDía — опитування і голосування</li></ul></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COLLABS -->
+  <section id="collabs">
+    <div class="section-header">
+      <div class="section-badge">Партнерства</div>
+      <div class="section-title">Пропозиції <em>співпраць</em></div>
+    </div>
+
+    <div class="gauto">
+      <div class="card card-g">
+        <div class="card-top" style="background:var(--green);"></div>
+        <h3>☕ Коллаби з кафе</h3>
+        <p>Іспаномовні кав'ярні стають точками присутності бренду.</p>
+        <ul style="margin-top:9px;">
+          <li>San Sebastián cafe у Львові</li>
+          <li>Boca a Boca у Києві</li>
+          <li>EL MAR CAFE в Одесі</li>
+        </ul>
+      </div>
+      <div class="card card-p">
+        <div class="card-top" style="background:var(--purple);"></div>
+        <h3>📚 Коллаби з книгарнями</h3>
+        <p>Красива закладка в айдентиці школи для тих, хто купує іспанську літературу. QR-код із безкоштовним уроком в записі.</p>
+        <ul style="margin-top:9px;"><li>Мережеві книгарні</li><li>Видавництва напряму</li></ul>
+      </div>
+      <div class="card">
+        <h3>✈️ Коллаби з турагенціями</h3>
+        <p>Спільний міні-гід для подорожі Іспанією з корисними висловами та нетривіальними локаціями. Серія публікацій про різні іспанські міста.</p>
+      </div>
+      <div class="card" style="background:rgba(46,204,122,0.06);border-color:rgba(46,204,122,0.2);">
+        <h3>📲 Інфлюенсер вчить іспанську 30 днів</h3>
+        <p>Блогер показує у сторіс 8 уроків протягом місяця, позначає школу, показує рутину і перші результати. Школа трекає прогрес публічно.</p>
+      </div>
+      <div class="card card-p">
+        <div class="card-top" style="background:var(--purple);"></div>
+        <h3>🏫 Коллаби з іншими школами</h3>
+        <p>Знайти аудиторію викладачів і тих, хто вивчає кілька мов. Спільні дописи: схожі риси або цікаві відмінності між мовами.</p>
+      </div>
+      <div class="card">
+        <h3>🎴 Програма лояльності з партнерами</h3>
+        <p>Картка, яку отримує студент для знижки у партнерів школи. Офлайн-локації та онлайн-продукти, включно з послугами.</p>
+        <a href="https://docs.google.com/spreadsheets/d/1ALw0dTlrI8Qfl-aFY9yVnJxjVI6UOy6iVgxvVjHDxCg/edit?usp=sharing" target="_blank" class="source-link" style="margin-top:9px;display:inline-flex;">Таблиця партнерів</a>
+      </div>
+    </div>
+
+    <!-- OUTRO -->
+    <div class="big-section" style="margin-top:20px;">
+      <h2>Давайте <em>зробимо це</em> разом.</h2>
+      <p style="font-size:13px;color:var(--gray);margin-top:14px;line-height:1.65;position:relative;">Стратегія TuProfe 2026 — це не просто документ. Це маршрут: від позиціонування через операційну систему комунікації до конкретних рубрик, форматів і партнерств, що будують нову освітню культуру.</p>
+    </div>
+  </section>
+
+  <div style="height:64px;"></div>
+</div>
+
+<div class="footer">
+  <strong>TuProfe de español × Submarine</strong>
+  <span>Estrategia de Comunicación · Частина 1 · 2026</span>
+</div>
+
+</body>
+</html>
